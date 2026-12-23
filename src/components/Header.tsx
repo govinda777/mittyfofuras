@@ -1,8 +1,9 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
-import { Menu, MessageCircle, ShoppingBag, Sparkles, X } from 'lucide-react';
+import { Menu, MessageCircle, ShoppingBag, X } from 'lucide-react';
 import { useCart } from './CartContext';
 import { buildGeneralQuestionUrl } from '@/domain/whatsapp-order';
 
@@ -14,11 +15,23 @@ export function Header({ whatsappNumber }: { whatsappNumber: string }) {
   return (
     <header className="sticky top-0 z-40 border-b border-creme-borda bg-creme/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
-        <Link href="/" className="flex items-center gap-2 text-cacau">
-          <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-framboesa-claro text-framboesa">
-            <Sparkles className="h-5 w-5" />
-          </span>
-          <span className="font-serif text-xl font-semibold tracking-tight">mityfofuras</span>
+        <Link href="/" className="flex items-center gap-2.5 text-cacau">
+          <Image
+            src="/images/logo-mitty.png"
+            alt="Logo Mitty Fofuras em Papel"
+            width={44}
+            height={44}
+            priority
+            className="h-11 w-11 rounded-full object-cover shadow-sm"
+          />
+          <div className="leading-tight">
+            <span className="block font-serif text-xl font-semibold tracking-tight">
+              mityfofuras
+            </span>
+            <span className="hidden text-[11px] font-semibold text-cacau-suave sm:block">
+              Fofuras em Papel
+            </span>
+          </div>
         </Link>
 
         <nav className="hidden items-center gap-6 text-sm font-semibold text-cacau-suave md:flex">
