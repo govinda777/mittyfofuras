@@ -16,6 +16,13 @@
   ],
   "observability": {
     "enabled": true
+  },
+  "vars": {
+    "NEXT_PUBLIC_SANITY_DATASET": "production",
+    "NEXT_PUBLIC_SANITY_API_VERSION": "2026-12-01",
+    "NEXT_PUBLIC_WHATSAPP_NUMBER": "5511953194227",
+    "PUBLIC_APP_URL": "https://mityfofuras.com.br",
+    "NEXT_PUBLIC_DPO_EMAIL": "contato@mityfofuras.com.br"
   }
   // Para ativar persistencia SQL no Cloudflare D1, crie o banco com
   // `wrangler d1 create mityfofuras-db-prod` e descomente abaixo:

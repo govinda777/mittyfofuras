@@ -14,6 +14,8 @@
     "db:migrate:local": "wrangler d1 migrations apply DB --local",
     "test:e2e": "playwright test",
     "test:e2e:report": "playwright test --reporter=html && playwright show-report",
+    "cf:env:dry": "node scripts/cf/sync-worker-env.mjs --dry-run",
+    "cf:env:sync": "node scripts/cf/sync-worker-env.mjs --apply",
     "cf:build": "opennextjs-cloudflare build",
     "cf:deploy": "opennextjs-cloudflare deploy"
   },
