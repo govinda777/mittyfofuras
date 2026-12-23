@@ -8,6 +8,7 @@ No **V0**, priorizamos simplicidade máxima e custo fixo **US\$ 0/mês**: o clie
 
 | Documento | Papel no V0 |
 | --- | --- |
+| [Protótipo Visual (Google Stitch)](https://stitch.google.com/projects/17969473655375857095) | **Referência visual oficial do V0:** telas da vitrine, página de produto e carrinho/checkout via WhatsApp. |
 | [ADR-0003 (`adr/0003-v0-vitrine-e-checkout-via-whatsapp.md`)](./adr/0003-v0-vitrine-e-checkout-via-whatsapp.md) | **Decisão vigente do V0:** escopo enxuto, exemplo da mensagem do WhatsApp, itens adiados e gatilhos para evoluir. |
 | [Modelo de Dados e DER (`modelo-dados-der.md`)](./modelo-dados-der.md) | **Parte 1 (V0):** DER sem banco SQL (Sanity CMS + carrinho no `localStorage` + vínculo lógico por `slug` com Google Drive) e seed padrão. |
 | [Principais Fluxos (`fluxos-principais.md`)](./fluxos-principais.md) | Fluxos **V0.1 a V0.3** (vitrine, jornada de checkout no WhatsApp da Andreia/Mit, seed e deploy). |

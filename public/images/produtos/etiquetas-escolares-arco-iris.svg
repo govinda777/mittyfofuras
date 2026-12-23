@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <rect width="600" height="450" rx="28" fill="#FEF7EA"/>
+  <rect x="95" y="95" width="190" height="90" rx="18" fill="#FFF9F5" stroke="#D95F76" stroke-width="4"/>
+  <rect x="315" y="95" width="190" height="90" rx="18" fill="#FFF9F5" stroke="#2E8B6E" stroke-width="4"/>
+  <rect x="95" y="215" width="410" height="110" rx="22" fill="#FFF9F5" stroke="#E5A952" stroke-width="4"/>
+  <path d="M135 285 A45 45 0 0 1 225 285" stroke="#D95F76" stroke-width="10" stroke-linecap="round"/>
+  <path d="M148 285 A32 32 0 0 1 212 285" stroke="#E5A952" stroke-width="10" stroke-linecap="round"/>
+  <path d="M161 285 A19 19 0 0 1 199 285" stroke="#2E8B6E" stroke-width="10" stroke-linecap="round"/>
+  <text x="355" y="268" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="600" fill="#2D2322">Etiquetas Escolares</text>
+  <text x="355" y="296" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#6B5B57">4 tamanhos · PDF e PNG</text>
+  <text x="300" y="395" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#B7791F">PREVIEW VITRINE · MITYFOFURAS</text>
+</svg>

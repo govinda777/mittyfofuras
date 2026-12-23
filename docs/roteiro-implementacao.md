@@ -1,6 +1,6 @@
 # Roteiro de Implementação, Testes Manuais e BDD — mityfofuras (V0)
 
-Este roteiro foca **100% no V0 (lançamento rápido e simples)** definido na [ADR-0003](./adr/0003-v0-vitrine-e-checkout-via-whatsapp.md): **site vitrine na Cloudflare + Sanity CMS com arquivo seed padrão + checkout via mensagem formatada no WhatsApp da Andreia (Mit)**.
+Este roteiro foca **100% no V0 (lançamento rápido e simples)** definido na [ADR-0003](./adr/0003-v0-vitrine-e-checkout-via-whatsapp.md): **site vitrine na Cloudflare + Sanity CMS com arquivo seed padrão + checkout via mensagem formatada no WhatsApp da Andreia (Mit)**, seguindo o [Protótipo Visual no Google Stitch](https://stitch.google.com/projects/17969473655375857095).
 
 São **4 marcos incrementais**. Cada marco inclui:
 1. Entregáveis técnicos objetivos;

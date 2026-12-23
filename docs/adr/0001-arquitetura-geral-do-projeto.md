@@ -3,6 +3,7 @@
 - **Status:** Proposta (Evolução Futura — V1 / V2)
 - **Data:** 2026-12-22
 - **Decisores:** Equipe `mityfofuras`
+- **Protótipo Visual (Google Stitch):** [Abrir protótipo do mityfofuras](https://stitch.google.com/projects/17969473655375857095)
 - **ADRs Relacionadas:**
   - [ADR-0003 — V0: Site Vitrine com Checkout via WhatsApp (Vigente no Presente)](./0003-v0-vitrine-e-checkout-via-whatsapp.md)
   - [ADR-0002 — Entrega, Controle de Download e Proteção contra Compartilhamento de Conteúdo Digital](./0002-entrega-e-controle-de-conteudo-digital.md)
@@ -47,9 +48,49 @@ Dentro do ecossistema Cloudflare, há duas opções viáveis:
 Para sustentar pedidos, cotas e entrega de arquivos sem servidores dedicados, a arquitetura utiliza os seguintes primitivos nativos da Cloudflare:
 
 - **Cloudflare R2 (Object Storage privado):** armazena os arquivos digitais finais entregues aos clientes. É compatível com a API S3 e possui **taxa zero de egress**, eliminando custos de banda em downloads.
-- **Cloudflare D1 (SQLite serverless na edge):** banco relacional para pedidos (`orders`), licenças/direitos de acesso off-chain (`entitlements`), histórico/auditoria de downloads (`download_logs`) e registros de estorno/revogação.
+- **Cloudflare D1 (SQLite serverless na edge):** banco relacional privado para leads/pedidos (`orders`, `order_items`), licenças/direitos de acesso off-chain (`entitlements`), histórico/auditoria de downloads (`download_logs`) e registros de estorno/revogação.
 - **Cloudflare KV:** cache de leitura rápida com TTL curto (ex.: 60–300 segundos) para resultados de consulta on-chain via QuickNode e rate limiting leve.
 - **Cloudflare Durable Objects:** coordenação atômica por licença/download para controlar cotas e consumir tokens *single-use* sem contenção de escrita no D1 sob concorrência.
+
+#### 2.1.1. Base Privada SQL: Onde Fica Hospedada e Como o Lead/Pedido é Cadastrado
+
+**Onde a base privada SQL fica hospedada:**
+- **Serviço escolhido:** **Cloudflare D1 (SQLite serverless gerenciado dentro da conta Cloudflare)**, sem exposição de porta pública na internet. O acesso acontece **exclusivamente via binding privado (`env.DB`)** pelos Cloudflare Workers (com isolamento por ambiente: SQLite local no `wrangler dev`, `mityfofuras-db-staging` em staging e `mityfofuras-db-prod` em produção, além de recuperação *point-in-time* via **D1 Time Travel**).
+- **Alternativa avaliada:** **Neon Postgres** (região `aws-sa-east-1` — São Paulo, com RLS/RBAC). Optamos pelo **Cloudflare D1** por ser 100% nativo na mesma conta Cloudflare, eliminar gerenciamento de *connection pool* externo e custar **US\$ 0/mês** no tier gratuito (5 GB e 100 mil escritas/dia), mantendo um schema SQL padrão facilmente portável para Postgres se necessário no futuro.
+
+**Como o Lead / Pedido é cadastrado na base privada SQL:**
+1. **No V0 (Híbrido — Lead / Pedido via WhatsApp):**
+   - O cliente monta o pedido na vitrine (1 produto ou carrinho local) e clica em **"Pedir pelo WhatsApp"**.
+   - O navegador envia apenas `{ items: [{ productSlug, quantity }] }` para `POST /api/whatsapp-orders` no Cloudflare Worker.
+   - O Worker consulta os preços oficiais e disponibilidade no **Sanity CMS** (ignorando qualquer preço enviado pelo frontend), gera um código curto único (`MIT-XXXX`), executa inserção atômica via `env.DB.batch([...])` gravando `orders` (`channel = 'whatsapp'`, `status = 'whatsapp_initiated'`, `amount_cents`, `whatsapp_url`) + `order_items` (com **snapshot imutável** de `sanity_product_id`, `product_slug`, `product_title_snapshot`, `unit_amount_cents` e `quantity`) na base privada D1.
+   - O Worker retorna `{ orderCode, whatsappUrl }` já com `#MIT-XXXX` e o **link individual de cada produto** para abrir o WhatsApp da Andreia (Mit).
+2. **Na V1 (Autenticado — Checkout Online):**
+   - Após login `thirdweb` (SIWE -> cookie `HttpOnly` + upsert em `users`), `POST /api/checkout` grava `orders` (`status = 'pending'`) + `order_items` no D1 com preços oficiais do Sanity.
+   - Quando o pagamento é aprovado, o webhook assinado do PSP promove o pedido para `paid` e cria `entitlements` atomicamente via `env.DB.batch([...])`.
+
+**Regras de segurança e isolamento da base privada SQL:**
+- O navegador **nunca** escreve nem lê diretamente no D1; todo acesso passa exclusivamente pelas rotas server-side do Worker.
+- Preços são sempre resolvidos no servidor a partir do Sanity CMS.
+- `order_items` congela um **snapshot imutável** — reajustes futuros de preço no Sanity não alteram leads/pedidos históricos.
+- Dados pessoais (PII) e leads **nunca** são gravados no Sanity CMS (dataset público no plano Free).
+
+```mermaid
+sequenceDiagram
+    actor C as Cliente
+    participant App as Vitrine (Cloudflare)
+    participant API as Worker API
+    participant S as Sanity CMS (Publico)
+    participant D1 as Cloudflare D1 (Base Privada SQL)
+    participant WA as WhatsApp (Andreia / Mit)
+
+    C->>App: Clica em Pedir pelo WhatsApp
+    App->>API: POST /api/whatsapp-orders (productSlug, quantity)
+    API->>S: Consulta preco oficial e disponibilidade
+    API->>D1: env.DB.batch: INSERT orders (MIT-XXXX, whatsapp_initiated) + order_items (snapshot)
+    D1-->>API: Lead/Pedido gravado com sucesso
+    API-->>App: 201 Created (orderCode + whatsappUrl com link de cada produto)
+    App-->>WA: Abre wa.me com mensagem formatada e codigo #MIT-XXXX
+```
 
 ---
 

@@ -1,0 +1,49 @@
+{
+  "name": "mityfofuras",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "type-check": "tsc --noEmit",
+    "sanity:seed:dry": "node scripts/sanity/seed-sanity.mjs --dataset=staging --dry-run",
+    "sanity:seed:staging": "node scripts/sanity/seed-sanity.mjs --dataset=staging",
+    "sanity:seed:prod": "node scripts/sanity/seed-sanity.mjs --dataset=production --confirm-production",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "test:e2e": "playwright test",
+    "test:e2e:report": "playwright test --reporter=html && playwright show-report",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:deploy": "opennextjs-cloudflare deploy"
+  },
+  "dependencies": {
+    "@sanity/image-url": "^1.2.0",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.468.0",
+    "next": "15.0.7",
+    "next-sanity": "^9.12.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sanity": "^3.99.0",
+    "styled-components": "^6.7.0",
+    "tailwind-merge": "^2.6.0"
+  },
+  "devDependencies": {
+    "@opennextjs/cloudflare": "^1.21.2",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^20.19.41",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "15.0.7",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3",
+    "wrangler": "^4.176.0"
+  },
+  "overrides": {
+    "@babel/helpers": "7.29.19"
+  }
+}

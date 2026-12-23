@@ -3,6 +3,7 @@
 - **Status:** Aceita (V0 — Presente)
 - **Data:** 2026-12-23
 - **Decisores:** Equipe `mityfofuras`
+- **Protótipo Visual (Google Stitch):** [Abrir protótipo do mityfofuras](https://stitch.google.com/projects/17969473655375857095)
 - **ADRs Relacionadas:**
   - [ADR-0001 — Arquitetura Geral e Stack do Projeto (Futuro — V1/V2)](./0001-arquitetura-geral-do-projeto.md)
   - [ADR-0002 — Entrega, Controle de Download e Proteção contra Compartilhamento (Futuro — V1/V2)](./0002-entrega-e-controle-de-conteudo-digital.md)
@@ -27,10 +28,10 @@ Para o **V0 (presente)**, adotamos uma arquitetura **mínima e focada em convers
 
 1. **Hospedagem e Vitrine:** **Cloudflare Workers + Static Assets** servindo o site vitrine (rápido, global e gratuito no tier inicial).
 2. **CMS e Seed Padrão:** **Sanity CMS** gerenciando catálogo de produtos, categorias, banners, FAQ, páginas legais (`/termos-de-uso`, `/politica-de-privacidade`) e **configuração do número de WhatsApp da loja**, com **arquivo seed padrão idempotente** (`pnpm sanity:seed`) versionado no Git.
-3. **Jornada de Checkout via WhatsApp:**
-   - O cliente navega pelo site, escolhe um produto (ou adiciona mais de um item em um carrinho simples salvo apenas no navegador).
-   - Ao clicar em **"Pedir pelo WhatsApp"**, o site monta automaticamente uma **mensagem formatada** (saudação, lista de itens com título, código/slug, quantidade, valor e **link individual de cada produto**, além do total) e abre `https://wa.me/<numero>?text=<mensagem-codificada>`.
-   - A **Andreia (Mit)** recebe o pedido já estruturado no WhatsApp, tira dúvidas, combina/confirma o pagamento e **envia manualmente o link do arquivo no Google Drive**.
+3. **Jornada de Checkout via WhatsApp (com registro híbrido de lead/pedido no D1):**
+   - O cliente navega pelo site, escolhe um produto (ou adiciona mais de um item em um carrinho simples salvo no navegador).
+   - Ao clicar em **"Pedir pelo WhatsApp"**, o frontend chama `POST /api/whatsapp-orders` no Worker, que valida os preços oficiais no Sanity, grava o lead/pedido (`orders` + `order_items` com snapshot) na base privada **Cloudflare D1** (US\$ 0/mês), gera um código curto (`#MIT-XXXX`) e devolve a URL `https://wa.me/<numero>?text=<mensagem-codificada>` com saudação, código do pedido, lista de itens com **link individual de cada produto** e o total.
+   - A **Andreia (Mit)** recebe o pedido já estruturado e numerado no WhatsApp, tira dúvidas, combina/confirma o pagamento e **envia manualmente o link do arquivo no Google Drive**.
 4. **Automação de Deploy (CI/CD):** **GitHub Actions** apenas para `ci.yml`, `preview.yml`, `deploy.yml` e `sanity-seed.yml`.
 
 ### Exemplo da Mensagem Formatada (WhatsApp)
@@ -51,7 +52,7 @@ Pode me confirmar os dados para pagamento?
 ### O que fica explicitamente ADIADO para V1 / V2
 
 - Gateway de pagamento automatizado e webhooks assinados (`checkout-webhook-entitlement.md`).
-- Banco relacional **Cloudflare D1** e histórico de pedidos/entitlements (`modelo-dados-der.md`).
+- Tabelas avançadas de entrega/auditoria (`entitlements`, `download_logs`, `webhook_events`) no D1 (`modelo-dados-der.md`).
 - Bucket privado **Cloudflare R2**, Worker Gatekeeper (`/api/download/:slug`) e controle automático de cota.
 - Autenticação **thirdweb In-App Wallet / SIWE**, contrato **ERC-1155** e **QuickNode RPC**.
 - Pipeline automatizada `Google Drive -> GitHub Actions (rclone) -> R2 -> Sanity`.

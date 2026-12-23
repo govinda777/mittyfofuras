@@ -1,0 +1,205 @@
+{
+  "siteSettings": {
+    "_id": "siteSettings",
+    "_type": "siteSettings",
+    "storeName": "mityfofuras",
+    "whatsappNumber": "5511953194227",
+    "seoTitle": "mityfofuras | Kits Digitais, Papelaria Criativa e Moldes Prontos",
+    "seoDescription": "Kits digitais, planners, etiquetas escolares e papelaria personalizada pronta para imprimir. Escolha na vitrine e finalize rapidinho pelo WhatsApp da Mit.",
+    "canonicalUrl": "https://mityfofuras.com.br",
+    "instagramUrl": "https://instagram.com/mityfofuras",
+    "supportEmail": "contato@mityfofuras.com.br",
+    "companyFooter": "mityfofuras · Produtos Digitais Criativos · Atendimento humano via WhatsApp"
+  },
+  "homePage": {
+    "_id": "homePage",
+    "_type": "homePage",
+    "heroBadge": "Arquivos digitais prontos para imprimir · Atendimento direto com a Mit",
+    "heroTitle": "Fofuras digitais feitas com carinho para imprimir e encantar.",
+    "heroSubtitle": "Escolha seus kits digitais, planners e etiquetas na vitrine e envie seu pedido prontinho pelo WhatsApp da Andreia (Mit) para tirar dúvidas e receber seus arquivos.",
+    "heroCtaLabel": "Explorar vitrine",
+    "howItWorksSteps": [
+      {
+        "title": "1. Escolha suas fofuras",
+        "description": "Navegue pelas categorias, veja os previews e monte seu pedido com 1 ou mais kits digitais."
+      },
+      {
+        "title": "2. Envie no WhatsApp da Mit",
+        "description": "Com um clique, o site gera uma mensagem organizada com código do pedido, links de todos os produtos e o total."
+      },
+      {
+        "title": "3. Confirme e receba o acesso",
+        "description": "A Andreia tira suas dúvidas, confirma o pagamento e compartilha o acesso aos arquivos digitais."
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "Como recebo os arquivos depois do pagamento?",
+        "answer": "Assim que a Andreia (Mit) confirmar seu pagamento pelo WhatsApp, ela compartilha diretamente com você o acesso aos arquivos digitais no Google Drive."
+      },
+      {
+        "question": "Os produtos são físicos ou digitais?",
+        "answer": "Todos os produtos da mityfofuras são 100% digitais (PDF, PNG e/ou SVG), prontos para baixar e imprimir quantas vezes quiser para uso pessoal ou artesanal conforme a licença."
+      },
+      {
+        "question": "Posso tirar dúvidas antes de pagar?",
+        "answer": "Sim! Você pode clicar em \"Tirar dúvida no WhatsApp\" em qualquer produto ou enviar o pedido formatado para conversar direto com a Mit antes de finalizar."
+      }
+    ]
+  },
+  "categories": [
+    {
+      "_id": "category-datas-comemorativas",
+      "_type": "category",
+      "title": "Datas Comemorativas",
+      "slug": "datas-comemorativas",
+      "description": "Kits fofos para Páscoa, Dia das Mães, Natal e lembranças especiais.",
+      "sortOrder": 1,
+      "active": true
+    },
+    {
+      "_id": "category-papelaria-planners",
+      "_type": "category",
+      "title": "Planners & Papelaria",
+      "slug": "papelaria-planners",
+      "description": "Planners, blocos, etiquetas escolares e organização criativa.",
+      "sortOrder": 2,
+      "active": true
+    },
+    {
+      "_id": "category-festas",
+      "_type": "category",
+      "title": "Kits Festa",
+      "slug": "festas",
+      "description": "Toppers, caixinhas, bandeirinhas e lembrancinhas prontas para imprimir.",
+      "sortOrder": 3,
+      "active": true
+    }
+  ],
+  "products": [
+    {
+      "_id": "product-kit-pascoa-fofo",
+      "_type": "product",
+      "title": "Kit Páscoa Fofo",
+      "slug": "kit-pascoa-fofo",
+      "categorySlug": "datas-comemorativas",
+      "categoryId": "category-datas-comemorativas",
+      "shortDescription": "Caixinhas, tags, toppers e cartões em aquarela pastel prontos para imprimir em A4.",
+      "description": "Kit digital completo de Páscoa com 18 elementos ilustrados em aquarela suave, caixinhas para bombons, tags de presente e toppers de docinhos. Arquivos organizados em alta resolução (300 DPI) prontos para impressão caseira ou gráfica.",
+      "priceCents": 2990,
+      "formats": ["PDF", "PNG", "SVG"],
+      "previewImages": [
+        {
+          "url": "/images/produtos/kit-pascoa-fofo.svg",
+          "alt": "Preview ilustrado do Kit Páscoa Fofo"
+        }
+      ],
+      "featured": true,
+      "active": true
+    },
+    {
+      "_id": "product-planner-2026-floral",
+      "_type": "product",
+      "title": "Planner 2026 Floral",
+      "slug": "planner-2026-floral",
+      "categorySlug": "papelaria-planners",
+      "categoryId": "category-papelaria-planners",
+      "shortDescription": "Miolo datado 2026 em A5 e A4 com visão semanal, financeira e metas mensais.",
+      "description": "Planner digital completo para encadernação ou fichário com capas ilustradas, divisórias mensais, controle financeiro, tracker de hábitos e páginas de anotações. Ideal para imprimir em casa ou na gráfica rápida.",
+      "priceCents": 1990,
+      "formats": ["PDF"],
+      "previewImages": [
+        {
+          "url": "/images/produtos/planner-2026-floral.svg",
+          "alt": "Preview ilustrado do Planner 2026 Floral"
+        }
+      ],
+      "featured": true,
+      "active": true
+    },
+    {
+      "_id": "product-etiquetas-escolares-arco-iris",
+      "_type": "product",
+      "title": "Etiquetas Escolares Arco-Íris",
+      "slug": "etiquetas-escolares-arco-iris",
+      "categorySlug": "papelaria-planners",
+      "categoryId": "category-papelaria-planners",
+      "shortDescription": "4 tamanhos de etiquetas adesivas para cadernos, lápis e lancheiras.",
+      "description": "Pacote com cartelas prontas para impressão em papel adesivo fotográfico ou vinil, com modelos para lápis, cadernos, livros e objetos escolares, em paleta alegre e legível.",
+      "priceCents": 1490,
+      "formats": ["PDF", "PNG"],
+      "previewImages": [
+        {
+          "url": "/images/produtos/etiquetas-escolares-arco-iris.svg",
+          "alt": "Preview ilustrado das Etiquetas Escolares Arco-Íris"
+        }
+      ],
+      "featured": false,
+      "active": true
+    },
+    {
+      "_id": "product-kit-festa-bosque-encantado",
+      "_type": "product",
+      "title": "Kit Festa Bosque Encantado",
+      "slug": "kit-festa-bosque-encantado",
+      "categorySlug": "festas",
+      "categoryId": "category-festas",
+      "shortDescription": "Bandeirinhas, topo de bolo, caixinhas milk e convite digital editável.",
+      "description": "Tudo para montar uma mesa inesquecível com tema Bosque Encantado: caixinhas milk e pirâmide, toppers, bandeirinhas personalizáveis e arte de convite para enviar no WhatsApp.",
+      "priceCents": 3490,
+      "formats": ["PDF", "PNG", "SVG"],
+      "previewImages": [
+        {
+          "url": "/images/produtos/kit-festa-bosque-encantado.svg",
+          "alt": "Preview ilustrado do Kit Festa Bosque Encantado"
+        }
+      ],
+      "featured": true,
+      "active": true
+    }
+  ],
+  "legalPages": {
+    "termos-de-uso": {
+      "_id": "legal-termos-de-uso",
+      "_type": "legalPage",
+      "slug": "termos-de-uso",
+      "title": "Termos de Uso e Licença Digital",
+      "updatedLabel": "23/12/2026",
+      "sections": [
+        {
+          "heading": "1. Natureza dos Produtos",
+          "content": "Todos os itens anunciados na mityfofuras são produtos digitais entregues eletronicamente após confirmação do pagamento no atendimento via WhatsApp. Nenhum item físico é enviado pelos Correios."
+        },
+        {
+          "heading": "2. Pedido pelo WhatsApp e Entrega",
+          "content": "Ao clicar em \"Pedir pelo WhatsApp\", o site gera uma mensagem formatada com os produtos selecionados, os links de cada item e o código do pedido. A Andreia (Mit) confirma disponibilidade, pagamento e realiza o envio do acesso ao arquivo."
+        },
+        {
+          "heading": "3. Licença de Uso e Proibição de Redistribuição",
+          "content": "Os arquivos digitais adquiridos são licenciados para uso pessoal ou confecção de peças físicas artesanais pelo comprador. É proibida a revenda, doação, rateio ou compartilhamento público dos arquivos digitais originais."
+        }
+      ]
+    },
+    "politica-de-privacidade": {
+      "_id": "legal-politica-de-privacidade",
+      "_type": "legalPage",
+      "slug": "politica-de-privacidade",
+      "title": "Política de Privacidade (LGPD)",
+      "updatedLabel": "23/12/2026",
+      "sections": [
+        {
+          "heading": "1. Minimização de Dados no V0",
+          "content": "Na versão atual da vitrine mityfofuras, não exigimos cadastro nem login para navegar. O carrinho de compras fica salvo apenas no navegador (localStorage) do seu dispositivo. Ao clicar em \"Pedir pelo WhatsApp\", registramos apenas o resumo técnico do pedido (código, itens e valor) para agilizar seu atendimento."
+        },
+        {
+          "heading": "2. Atendimento via WhatsApp e Envio de Arquivos",
+          "content": "Os dados informados voluntariamente durante a conversa no WhatsApp (como nome, comprovante de pagamento e e-mail para compartilhamento no Google Drive) são utilizados exclusivamente para concluir sua compra e prestar suporte."
+        },
+        {
+          "heading": "3. Seus Direitos (LGPD — Lei nº 13.709/2018)",
+          "content": "Você pode solicitar acesso, correção ou eliminação de informações relacionadas ao seu atendimento entrando em contato pelo e-mail contato@mityfofuras.com.br."
+        }
+      ]
+    }
+  }
+}

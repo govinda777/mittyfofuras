@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <rect width="600" height="450" rx="28" fill="#FDF0EC"/>
+  <path d="M70 110 Q300 170 530 110" stroke="#2D2322" stroke-width="3" fill="none"/>
+  <polygon points="120,122 170,132 140,185" fill="#D95F76"/>
+  <polygon points="195,137 245,143 218,196" fill="#E5A952"/>
+  <polygon points="275,145 325,145 300,200" fill="#2E8B6E"/>
+  <polygon points="355,143 405,137 382,196" fill="#D95F76"/>
+  <polygon points="430,132 480,122 460,185" fill="#E5A952"/>
+  <rect x="145" y="225" width="310" height="125" rx="22" fill="#FFF9F5" stroke="#EFE2DA" stroke-width="4"/>
+  <text x="300" y="280" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="600" fill="#2D2322">Bosque Encantado</text>
+  <text x="300" y="312" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#6B5B57">Caixinhas, toppers e bandeirinhas</text>
+  <text x="300" y="405" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#D95F76">PREVIEW VITRINE · MITYFOFURAS</text>
+</svg>
