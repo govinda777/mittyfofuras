@@ -1,21 +1,178 @@
-# Modelo de Dados e Entidade-Relacionamento (DER) — mitfofuras
+# Modelo de Dados e Entidade-Relacionamento (DER) — mityfofuras
 
-Este documento define **quais dados existem no projeto**, **como se relacionam** e **exatamente onde cada dado fica hospedado**, garantindo alinhamento com a [ADR-0001](./adr/0001-arquitetura-geral-do-projeto.md) e a [ADR-0002](./adr/0002-entrega-e-controle-de-conteudo-digital.md).
+Este documento apresenta primeiro o **Modelo de Dados e DER do V0 (foco atual — sem banco SQL)** conforme a [ADR-0003](./adr/0003-v0-vitrine-e-checkout-via-whatsapp.md), e na segunda parte preserva o **DER relacional de evolução futura (V1 / V2)** com Cloudflare D1, R2, KV e Web3 ([ADR-0001](./adr/0001-arquitetura-geral-do-projeto.md) e [ADR-0002](./adr/0002-entrega-e-controle-de-conteudo-digital.md)).
 
 ---
 
-## 1. Mapa de Residência de Dados (Onde Cada Dado Fica Hospedado)
+# 1. Modelo de Dados e DER do V0 (Foco Atual — Sem Banco SQL)
+
+No **V0**, o projeto **não utiliza banco de dados SQL (Cloudflare D1)**, nem R2, KV ou tabelas de pedidos/usuários. Os dados vivem em apenas **3 camadas simples**:
+
+## 1.1. Mapa de Residência de Dados do V0
+
+| Camada / Local | Persistência | Dados Armazenados | Visibilidade / Segurança |
+| --- | --- | --- | --- |
+| **Sanity CMS** | Persistente (CMS Headless) | `siteSettings`, `homePage`, `category`, `product`, `legalPage` e imagens de preview (`sanityImageAsset`). | **Público (CDN / API GROQ no plano Free).** **Nunca** armazenar link do Google Drive nem dados pessoais (PII) aqui. |
+| **Navegador do Cliente (`localStorage`)** | Efêmero (local por dispositivo) | `mityfofuras_cart_v0` (itens adicionados ao carrinho e quantidades). | **Privado ao navegador do visitante** (sem envio a backend próprio). |
+| **Google Drive da Andreia (Mit)** | Persistente (Backoffice manual) | Pastas `mityfofuras-produtos/<slug>/` com os arquivos digitais entregáveis e `_rascunhos/` isolados. | **Privado** (compartilhado manualmente pela Andreia após pagamento no WhatsApp). |
+
+> **Regra crítica de segurança no V0 (Sanity Free):** no plano gratuito do Sanity, o dataset é **público**. Portanto, a entidade `PRODUCT` **nunca** deve ter um campo com o link compartilhável do Google Drive. A ligação entre o produto na vitrine e o arquivo no Drive é **lógica pelo `slug`** (ex.: produto `kit-pascoa-fofo` <-> pasta `mityfofuras-produtos/kit-pascoa-fofo/`).
+
+---
+
+## 1.2. Diagrama Entidade-Relacionamento do V0 (DER)
+
+No diagrama abaixo:
+- `SITE_SETTINGS`, `HOME_PAGE`, `CATEGORY`, `PRODUCT`, `SANITY_IMAGE_ASSET` e `LEGAL_PAGE` são documentos/assets no **Sanity CMS**.
+- `CART_ITEM` é um registro efêmero no **`localStorage`** do navegador.
+- `GDRIVE_PRODUCT_FOLDER` é uma referência lógica externa no **Google Drive** vinculada pelo `slug`.
+
+```mermaid
+erDiagram
+    SITE_SETTINGS {
+        text id PK
+        text store_name
+        text whatsapp_number
+        text whatsapp_default_message
+        text logo_asset_id FK
+        text instagram_url
+        text support_email
+        text seo_title
+        text seo_description
+    }
+
+    HOME_PAGE {
+        text id PK
+        text hero_title
+        text hero_subtitle
+        text hero_cta_label
+        text hero_image_asset_id FK
+        text how_it_works_json
+        text faq_items_json
+    }
+
+    CATEGORY {
+        text id PK
+        text title
+        text slug UK
+        text description
+        integer sort_order
+        boolean active
+    }
+
+    PRODUCT {
+        text id PK
+        text category_id FK
+        text title
+        text slug UK
+        text short_description
+        text description
+        integer price_cents
+        text formats_json
+        boolean featured
+        boolean active
+        text updated_at
+    }
+
+    SANITY_IMAGE_ASSET {
+        text id PK
+        text url
+        text mime_type
+        integer width
+        integer height
+        text alt_text
+    }
+
+    LEGAL_PAGE {
+        text id PK
+        text slug UK
+        text title
+        text body
+        text updated_at
+    }
+
+    CART_ITEM {
+        text product_id
+        text product_slug
+        text title_snapshot
+        integer price_cents_snapshot
+        integer quantity
+        text preview_url
+    }
+
+    GDRIVE_PRODUCT_FOLDER {
+        text folder_name UK
+        text deliverable_files
+        text drafts_folder
+    }
+
+    CATEGORY ||--o{ PRODUCT : "agrupa"
+    PRODUCT ||--|{ SANITY_IMAGE_ASSET : "exibe previews"
+    SITE_SETTINGS }o--o| SANITY_IMAGE_ASSET : "usa logo"
+    HOME_PAGE }o--o| SANITY_IMAGE_ASSET : "usa imagem hero"
+    PRODUCT ||--o| GDRIVE_PRODUCT_FOLDER : "vinculo logico por slug"
+    PRODUCT ||--o{ CART_ITEM : "referenciado no navegador"
+```
+
+---
+
+## 1.3. Dicionário de Dados do V0 e Mapeamento do Arquivo Seed
+
+### Entidades no Sanity CMS (com `_id` determinísticos no seed `pnpm sanity:seed`)
+
+| Entidade | `_id` no Seed | Campos Obrigatórios e Regras de Validação |
+| --- | --- | --- |
+| **`siteSettings`** (singleton) | `siteSettings` | `store_name`, `whatsapp_number` (somente dígitos com DDI+DDD, ex.: `5511999999999`), `seo_title`, `seo_description`. |
+| **`homePage`** (singleton) | `homePage` | `hero_title`, `hero_subtitle`, `hero_cta_label`, `how_it_works_steps[]`, `faq_items[]` (`question`, `answer`). |
+| **`category`** | `category-<slug>` | `title`, `slug` (único, kebab-case), `sort_order` (inteiro), `active` (booleano). |
+| **`product`** | `product-<slug>` | `title`, `slug` (único, kebab-case — **mesmo nome da pasta no Google Drive**), `category` (referência), `price_cents` (inteiro > 0, evita erro de ponto flutuante), `description`, `formats[]` (ex.: `["PDF", "PNG"]`), `preview_images[]` (mínimo 1 preview público), `featured`, `active`. **Proibido armazenar URL do Google Drive.** |
+| **`legalPage`** | `legal-termos-de-uso`, `legal-politica-de-privacidade` | `slug` (`termos-de-uso` ou `politica-de-privacidade`), `title`, `body` (Portable Text), `updated_at`. |
+
+### Estado Efêmero no Navegador (`localStorage["mityfofuras_cart_v0"]`)
+
+```json
+{
+  "updatedAt": "2026-12-23T16:50:00Z",
+  "items": [
+    {
+      "productId": "product-kit-pascoa-fofo",
+      "productSlug": "kit-pascoa-fofo",
+      "titleSnapshot": "Kit Páscoa Fofo",
+      "priceCentsSnapshot": 2990,
+      "quantity": 1,
+      "previewUrl": "https://cdn.sanity.io/images/..."
+    }
+  ]
+}
+```
+
+- **Revalidação de preço e disponibilidade:** ao abrir o carrinho ou clicar em **"Finalizar pedido pelo WhatsApp"**, o frontend cruza os `productSlug` do `localStorage` com o catálogo atual do Sanity para garantir que o valor enviado na mensagem `wa.me` reflita o preço vigente e remova itens desativados (`active = false`).
+
+---
+
+## 1.4. O que NÃO Existe no V0 e LGPD no V0
+
+- **Sem banco SQL, sem contas e sem histórico no site:** no V0 não existem tabelas `users`, `orders`, `entitlements`, `download_logs` nem `webhook_events`. O controle operacional de pedidos ocorre diretamente no **WhatsApp Business** da Andreia (Mit).
+- **LGPD simplificada no V0:** o site **não coleta nem armazena dados pessoais (PII)** em servidor próprio (não há cadastro, login ou cookies de rastreamento obrigatórios; o carrinho fica apenas no `localStorage` do próprio dispositivo do cliente). Os dados trocados no atendimento (nome, Pix, e-mail para envio no Drive) tramitam diretamente no WhatsApp da Andreia, conforme transparência descrita em `/politica-de-privacidade`.
+
+---
+
+# 2. Evolução do Modelo de Dados (Futuro — V1 / V2 com Cloudflare D1, R2 e KV)
+
+> **Nota:** Esta seção entra em vigor apenas quando os gatilhos de evolução da [ADR-0003](./adr/0003-v0-vitrine-e-checkout-via-whatsapp.md) forem atingidos (checkout automatizado, entrega via Cloudflare R2 privado e Web3).
+
+## 2.1. Mapa de Residência de Dados (V1 / V2)
 
 | Camada / Serviço | Papel | Dados Armazenados | Visibilidade / Segurança |
 | --- | --- | --- | --- |
-| **Sanity CMS** | Conteúdo editorial e catálogo público | `siteSettings`, `homePage`, `category`, `product`, `legalPage` + imagens de preview no Sanity CDN. | **Público** (leitura via CDN). **Nunca** guarda arquivos pagos nem dados pessoais de clientes. |
-| **Cloudflare D1 (SQLite)** | Banco relacional transacional e auditoria | `users`, `orders`, `order_items`, `entitlements`, `download_logs`, `sync_runs`. | **Privado** (acessível apenas pelos Cloudflare Workers via binding). |
-| **Cloudflare R2** | Object Storage de binários entregáveis | Arquivos finais (`produtos/<slug>/<arquivo>`) e, na Fase 2, cópias temporárias com marca d'água (`watermarked/<order_id>/<arquivo>`, lifecycle 24h). | **100% Privado** (sem acesso público; leitura exclusiva via Worker Gatekeeper). |
-| **Cloudflare KV** | Cache efêmero e janelas temporárias (TTL) | Janela de `HTTP Range` (`dl_window:*`), cache curto de leitura RPC (`rpc_balance:*`), rate limiting (`rate_limit:*`). | **Privado** (efêmero, com expiração automática). |
-| **Google Drive** | Backoffice / Origem criativa | Pasta raiz `mitfofuras-produtos/<slug>/` com arquivos mestres e `_rascunhos/` (ignorados). | **Privado** (pipeline acessa via Google Service Account com permissão **somente leitura**). |
-| **thirdweb + Blockchain (QuickNode RPC)** | Identidade, Wallet e prova on-chain | thirdweb gerencia In-App Wallets e autenticação SIWE; contrato **ERC-1155** (lido via QuickNode RPC) registra `(walletAddress, tokenId) -> balance`. | Wallet vinculada ao cliente; saldo ERC-1155 é público on-chain (sem PII). |
+| **Sanity CMS** | Conteúdo editorial e catálogo público | `siteSettings`, `homePage`, `category`, `product` (+ `deliveryAsset` somente-leitura), `legalPage`. | **Público** (leitura via CDN). Nunca guarda arquivos pagos nem PII. |
+| **Cloudflare D1 (SQLite)** | Banco relacional transacional e auditoria | `users`, `orders`, `order_items`, `entitlements`, `download_logs`, `webhook_events`, `sync_runs`. | **Privado** (binding exclusivo do Worker). |
+| **Cloudflare R2** | Object Storage de binários entregáveis | `produtos/<slug>/<arquivo>` e, na V2, `watermarked/<order_id>/<arquivo>` (lifecycle 24h). | **100% Privado** (leitura exclusiva via Worker Gatekeeper). |
+| **Cloudflare KV** | Cache efêmero e janelas temporárias (TTL) | `dl_window:*`, `rpc_balance:*`, `rate_limit:*`. | **Privado** (efêmero). |
+| **Google Drive** | Backoffice / Origem criativa | `mityfofuras-produtos/<slug>/` + `_rascunhos/` (ignorados). | **Privado** (pipeline acessa com Service Account *read-only*). |
+| **thirdweb + Blockchain (QuickNode RPC)** | Identidade, Wallet e prova on-chain | In-App Wallets / SIWE + contrato **ERC-1155** (`(walletAddress, tokenId) -> balance`). | Wallet do cliente; saldo ERC-1155 público on-chain (sem PII). |
 
-### Fronteiras de Dados
+### Fronteiras de Dados (V1 / V2)
 
 ```mermaid
 flowchart TD
@@ -24,7 +181,7 @@ flowchart TD
     end
 
     subgraph Transacional["Dados Transacionais (Cloudflare D1)"]
-        D1["D1 SQLite (users, orders, order_items, entitlements, download_logs, sync_runs)"]
+        D1["D1 SQLite (users, orders, order_items, entitlements, download_logs, webhook_events, sync_runs)"]
     end
 
     subgraph Efemero["Dados Efemeros (Cloudflare KV)"]
@@ -36,7 +193,7 @@ flowchart TD
     end
 
     subgraph Origem["Origem Criativa (Backoffice)"]
-        GD["Google Drive (mitfofuras-produtos/slug/)"]
+        GD["Google Drive (mityfofuras-produtos/slug/)"]
     end
 
     subgraph Web3["Identidade e On-Chain"]
@@ -55,9 +212,7 @@ flowchart TD
 
 ---
 
-## 2. Diagrama Entidade-Relacionamento (DER)
-
-As entidades `USERS`, `ORDERS`, `ORDER_ITEMS`, `ENTITLEMENTS`, `DOWNLOAD_LOGS` e `SYNC_RUNS` vivem fisicamente no **Cloudflare D1 (SQLite)**. As entidades `SANITY_PRODUCT` e `R2_OBJECT` representam **referências lógicas externas** (sem chave estrangeira física de SQL, vinculadas por `sanity_product_id`, `product_slug` e `r2_key`).
+## 2.2. Diagrama Entidade-Relacionamento Completo (V1 / V2 — Cloudflare D1)
 
 ```mermaid
 erDiagram
@@ -125,6 +280,18 @@ erDiagram
         text created_at
     }
 
+    WEBHOOK_EVENTS {
+        text id PK
+        text provider
+        text event_id UK
+        text event_type
+        text provider_order_id
+        text status
+        text error_message
+        text received_at
+        text processed_at
+    }
+
     SYNC_RUNS {
         text id PK
         text trigger_type
@@ -161,6 +328,7 @@ erDiagram
     USERS ||--o{ ENTITLEMENTS : "possui"
     ENTITLEMENTS ||--o{ DOWNLOAD_LOGS : "registra"
     USERS ||--o{ DOWNLOAD_LOGS : "executa"
+    ORDERS ||--o{ WEBHOOK_EVENTS : "audita por provider_order_id"
     SANITY_PRODUCT ||--o{ ORDER_ITEMS : "referencia logica"
     SANITY_PRODUCT ||--o{ ENTITLEMENTS : "referencia logica"
     SANITY_PRODUCT ||--o| R2_OBJECT : "aponta para"
@@ -168,146 +336,15 @@ erDiagram
 
 ---
 
-## 3. Dicionário de Dados e Evolução por Fase
+## 2.3. Resumo das Tabelas D1, Chaves KV e Caminhos R2 (V1 / V2)
 
-### 3.1. Recorte por Fase no Cloudflare D1
-
-- **Fase 0 (MVP Enxuto):** `users`, `orders`, `entitlements` (evolução direta da tabela `purchases` citada na ADR-0002) e `download_logs`. Recomenda-se criar `order_items` já na Fase 0 (ou na entrada de carrinho multi-item) para evitar migração estrutural depois.
-- **Fase 1 (Operação):** adiciona `sync_runs` (opcional para histórico de execuções da pipeline) e passa a popular `token_id` / `tx_hash` em `entitlements` se o mint ERC-1155 for habilitado.
-- **Fase 2 (Anti-Vazamento / Escala):** mantém o mesmo schema D1; apenas o Worker/Queue passa a gerar cópias personalizadas no R2 usando `order_id` + `user_id`.
-
-### 3.2. Tabelas do Cloudflare D1
-
-#### `users` (Fase 0 — MVP)
-Espelho mínimo da identidade criada via thirdweb In-App Wallet.
-
-| Coluna | Tipo | Restrição | Descrição |
-| --- | --- | --- | --- |
-| `id` | `TEXT` | PK (UUID/ULID) | Identificador interno do usuário. |
-| `wallet_address` | `TEXT` | `UNIQUE NOT NULL` | Endereço EVM em lowercase vinculado à sessão SIWE. |
-| `email` | `TEXT` | `NULL` | E-mail do comprador (usado para recibo e suporte). |
-| `name` | `TEXT` | `NULL` | Nome exibido na biblioteca/licença. |
-| `created_at` | `TEXT` | `NOT NULL` | ISO-8601 UTC. |
-| `updated_at` | `TEXT` | `NOT NULL` | ISO-8601 UTC. |
-
-- **Índices:** `idx_users_wallet_address` (único), `idx_users_email`.
-
-#### `orders` (Fase 0 — MVP)
-Registro financeiro do pedido e controle de idempotência de webhooks.
-
-| Coluna | Tipo | Restrição | Descrição |
-| --- | --- | --- | --- |
-| `id` | `TEXT` | PK | Identificador do pedido. |
-| `user_id` | `TEXT` | FK -> `users.id` | Comprador. |
-| `provider` | `TEXT` | `NOT NULL` | Gateway (`stripe`, `mercadopago`, `asaas`, `thirdweb`, etc.). |
-| `provider_order_id` | `TEXT` | `UNIQUE NOT NULL` | ID externo no gateway (garante idempotência do webhook). |
-| `status` | `TEXT` | `NOT NULL` | `pending`, `paid`, `refunded`, `chargeback`, `canceled`. |
-| `amount_cents` | `INTEGER` | `NOT NULL` | Valor total em centavos. |
-| `currency` | `TEXT` | `NOT NULL` | Moeda (`BRL`, `USD`, etc.). |
-| `paid_at` | `TEXT` | `NULL` | Timestamp da confirmação do pagamento. |
-| `refunded_at` | `TEXT` | `NULL` | Timestamp do estorno/chargeback. |
-| `created_at` | `TEXT` | `NOT NULL` | ISO-8601 UTC. |
-| `updated_at` | `TEXT` | `NOT NULL` | ISO-8601 UTC. |
-
-- **Índices:** `idx_orders_user_id`, `idx_orders_provider_order_id` (único), `idx_orders_status`.
-
-#### `order_items` (Fase 0 — MVP)
-Snapshot dos produtos comprados no pedido (preserva histórico mesmo se título ou preço mudar no Sanity).
-
-| Coluna | Tipo | Restrição | Descrição |
-| --- | --- | --- | --- |
-| `id` | `TEXT` | PK | Identificador do item. |
-| `order_id` | `TEXT` | FK -> `orders.id` | Pedido pai. |
-| `sanity_product_id` | `TEXT` | `NOT NULL` | `_id` do documento `product` no Sanity. |
-| `product_slug` | `TEXT` | `NOT NULL` | Slug do produto no momento da compra. |
-| `product_title_snapshot` | `TEXT` | `NOT NULL` | Título congelado no momento da compra. |
-| `unit_amount_cents` | `INTEGER` | `NOT NULL` | Preço unitário pago em centavos. |
-| `created_at` | `TEXT` | `NOT NULL` | ISO-8601 UTC. |
-
-- **Índices:** `idx_order_items_order_id`.
-
-#### `entitlements` (Fase 0 — MVP)
-Direito efetivo de acesso/download do cliente a um produto digital.
-
-| Coluna | Tipo | Restrição | Descrição |
-| --- | --- | --- | --- |
-| `id` | `TEXT` | PK | Identificador da licença. |
-| `user_id` | `TEXT` | FK -> `users.id` | Dono da licença. |
-| `order_id` | `TEXT` | FK -> `orders.id` | Pedido que originou a licença. |
-| `sanity_product_id` | `TEXT` | `NOT NULL` | Referência lógica ao produto no Sanity. |
-| `product_slug` | `TEXT` | `NOT NULL` | Slug usado na rota `/api/download/:slug`. |
-| `r2_key_snapshot` | `TEXT` | `NULL` | Chave R2 no momento da compra (fallback caso o produto seja arquivado). |
-| `status` | `TEXT` | `NOT NULL` | `active` ou `revoked`. |
-| `download_count` | `INTEGER` | `NOT NULL DEFAULT 0` | Quantidade de downloads contabilizados. |
-| `max_downloads` | `INTEGER` | `NOT NULL DEFAULT 5` | Cota máxima permitida (ajustável pelo suporte). |
-| `token_id` | `TEXT` | `NULL` | ID do token ERC-1155 (Fase 1, quando habilitado). |
-| `tx_hash` | `TEXT` | `NULL` | Hash da transação de mint on-chain (Fase 1). |
-| `revoked_reason` | `TEXT` | `NULL` | `refund`, `chargeback`, `abuse`, `manual`. |
-| `created_at` | `TEXT` | `NOT NULL` | ISO-8601 UTC. |
-| `updated_at` | `TEXT` | `NOT NULL` | ISO-8601 UTC. |
-
-- **Índices:** `idx_entitlements_user_product` (`user_id`, `product_slug`), `idx_entitlements_order_id`, `idx_entitlements_status`.
-
-#### `download_logs` (Fase 0 — MVP)
-Auditoria de tentativas de download (autorizadas e negadas) para suporte, detecção de abuso e defesa de chargeback.
-
-| Coluna | Tipo | Restrição | Descrição |
-| --- | --- | --- | --- |
-| `id` | `TEXT` | PK | Identificador do evento. |
-| `entitlement_id` | `TEXT` | FK -> `entitlements.id` (`NULL` se negado sem licença) | Licença avaliada. |
-| `user_id` | `TEXT` | FK -> `users.id` (`NULL` se não autenticado) | Usuário da sessão. |
-| `ip_address` | `TEXT` | `NOT NULL` | IP da requisição (`CF-Connecting-IP`). |
-| `country` | `TEXT` | `NULL` | País derivado do header Cloudflare (`CF-IPCountry`). |
-| `user_agent` | `TEXT` | `NULL` | Navegador/dispositivo. |
-| `r2_key` | `TEXT` | `NULL` | Objeto efetivamente entregue. |
-| `bytes_sent` | `INTEGER` | `NULL` | Tamanho entregue em bytes. |
-| `status` | `TEXT` | `NOT NULL` | `started`, `completed`, `denied`. |
-| `deny_reason` | `TEXT` | `NULL` | `unauthenticated`, `no_entitlement`, `revoked`, `quota_exceeded`. |
-| `created_at` | `TEXT` | `NOT NULL` | ISO-8601 UTC. |
-
-- **Índices:** `idx_download_logs_entitlement_id`, `idx_download_logs_created_at`.
-
-#### `sync_runs` (Fase 1 — Operação)
-Histórico opcional das execuções da pipeline `Google Drive -> R2 -> Sanity`.
-
-| Coluna | Tipo | Restrição | Descrição |
-| --- | --- | --- | --- |
-| `id` | `TEXT` | PK | Identificador da execução. |
-| `trigger_type` | `TEXT` | `NOT NULL` | `workflow_dispatch`, `cron`, `sanity_button`. |
-| `target_slug` | `TEXT` | `NULL` | Slug específico sincronizado (ou `NULL` para sync completo). |
-| `status` | `TEXT` | `NOT NULL` | `running`, `success`, `partial`, `failed`. |
-| `files_synced` | `INTEGER` | `NOT NULL DEFAULT 0` | Total de arquivos transferidos/atualizados. |
-| `summary_json` | `TEXT` | `NULL` | JSON com avisos (pastas órfãs, produtos sem arquivo). |
-| `started_at` | `TEXT` | `NOT NULL` | ISO-8601 UTC. |
-| `finished_at` | `TEXT` | `NULL` | ISO-8601 UTC. |
-
----
-
-### 3.3. Documentos no Sanity CMS (e Vínculo com o Arquivo Seed)
-
-Todos os documentos abaixo possuem versão inicial no **arquivo seed padrão** (`sanity/seed/seed.ndjson` ou `scripts/seed-sanity.ts` com `_id` determinístico):
-
-- **`siteSettings` (singleton):** nome da loja, logo, cores/identidade, redes sociais, e-mail de suporte e SEO padrão.
-- **`homePage` (singleton):** hero, vitrine de destaques, seção "como funciona" e FAQ inicial.
-- **`category`:** `title`, `slug`, `description`, `order`.
-- **`product`:** `title`, `slug` (chave de ligação com a pasta no Google Drive), `category` (referência), `description`, `priceCents`, `previewImages[]` (públicas no Sanity CDN), `formats[]`, `active`, e grupo somente-leitura `deliveryAsset` (`r2Key`, `fileSizeBytes`, `checksumSha256`, `syncedAt`, `tokenId`).
-- **`legalPage`:** `slug` (`politica-de-privacidade`, `termos-de-uso`), `title`, `body`, `updatedAt`.
-
----
-
-## 4. Chaves do Cloudflare KV, Caminhos do R2 e LGPD
-
-### Padrão de Chaves no Cloudflare KV (Fase 1)
-- `dl_window:<entitlement_id>:<ip_hash>` — TTL `600s` (10 min): agrupa requisições `HTTP Range` de um mesmo download para não descontar a cota várias vezes.
-- `rpc_balance:<wallet_address>:<token_id>` — TTL `60s` a `300s`: cache curto de leitura on-chain via QuickNode.
-- `rate_limit:<ip_hash>:<route>` — TTL `60s`: proteção básica contra rajadas.
-
-### Convenção de Caminhos no Cloudflare R2 (Privado)
-- **Fase 0 / Fase 1:** `produtos/<slug>/<arquivo>`
-- **Evolução versionada:** `produtos/<slug>/<hash-curto>/<arquivo>`
-- **Fase 2 (Watermarking assíncrono):** `watermarked/<order_id>/<arquivo>` (com *R2 Lifecycle Rule* de exclusão automática em 24h).
-
-### Conformidade com a LGPD
-- **Minimização de dados:** o D1 guarda apenas o mínimo necessário para entregar o produto, prestar suporte e comprovar entrega (`wallet_address`, `email`, `name`, `ip_address`).
-- **Isolamento de PII:** dados pessoais **nunca** vão para o Sanity CMS, para URLs de download nem para a blockchain.
-- **Finalidade e retenção:** `download_logs` (incluindo `ip_address`) serve à prevenção a fraude, controle de cota e defesa de chargeback; recomenda-se política de anonimização/expurgo de IPs após o prazo legal/operacional (ex.: 180 dias) documentada em `/politica-de-privacidade`.
+- **Tabelas D1:**
+  - `users`: espelho da identidade thirdweb (`wallet_address UNIQUE`, `email`, `name`).
+  - `orders`: registro financeiro e idempotência por `provider_order_id UNIQUE` (`status`: `pending`, `paid`, `expired`, `canceled`, `refunded`, `chargeback`).
+  - `order_items`: snapshot de título e preço pago no momento da compra.
+  - `entitlements`: licença de download (`UNIQUE(order_id, sanity_product_id)`, `status`: `active` | `revoked`, `download_count`, `max_downloads = 5`, `token_id`, `tx_hash`).
+  - `download_logs`: auditoria de entregas e tentativas negadas (preservada para defesa de chargeback; anonimização de IP após 180 dias).
+  - `webhook_events`: deduplicação de eventos do PSP (`event_id UNIQUE`, detalhes em [checkout-webhook-entitlement.md](./checkout-webhook-entitlement.md)).
+  - `sync_runs`: histórico da pipeline `Google Drive -> R2 -> Sanity`.
+- **Chaves KV:** `dl_window:<entitlement_id>:<ip_hash>` (TTL 600s), `rpc_balance:<wallet>:<token_id>` (TTL 60–300s), `rate_limit:<ip_hash>:<route>` (TTL 60s).
+- **Caminhos R2:** `produtos/<slug>/<arquivo>` (V1), `produtos/<slug>/<hash-curto>/<arquivo>` (versionado) e `watermarked/<order_id>/<arquivo>` (V2, lifecycle 24h).

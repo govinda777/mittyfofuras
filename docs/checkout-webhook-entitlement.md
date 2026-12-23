@@ -1,6 +1,8 @@
 # Especificação Técnica: Checkout, Webhook Assinado/Idempotente e Liberação de Entitlement
 
-Este documento detalha ponta a ponta o fluxo financeiro e de liberação de acesso do **mitfofuras**, complementando o [Modelo de Dados (DER)](./modelo-dados-der.md), os [Principais Fluxos](./fluxos-principais.md) e as ADRs [0001](./adr/0001-arquitetura-geral-do-projeto.md) e [0002](./adr/0002-entrega-e-controle-de-conteudo-digital.md).
+> **Nota de Escopo (Futuro — V1/V2):** No **V0** (ver [ADR-0003](./adr/0003-v0-vitrine-e-checkout-via-whatsapp.md)), o checkout é simplificado para uma **mensagem formatada enviada ao WhatsApp da Andreia (Mit)**, sem gateway automatizado nem webhooks. Esta especificação será ativada quando o projeto evoluir para checkout online automatizado (**V1 / V2**).
+
+Este documento detalha ponta a ponta o fluxo financeiro e de liberação de acesso automatizado do **mityfofuras** (V1/V2), complementando o [Modelo de Dados (DER)](./modelo-dados-der.md), os [Principais Fluxos](./fluxos-principais.md) e as ADRs [0001](./adr/0001-arquitetura-geral-do-projeto.md) e [0002](./adr/0002-entrega-e-controle-de-conteudo-digital.md).
 
 ---
 

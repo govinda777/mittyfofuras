@@ -1,31 +1,97 @@
-# Principais Fluxos do Sistema — mitfofuras
+# Principais Fluxos do Sistema — mityfofuras
 
-Este documento descreve os **7 fluxos críticos** do `mitfofuras`, conectando os componentes definidos na [ADR-0001](./adr/0001-arquitetura-geral-do-projeto.md), as regras de entrega segura da [ADR-0002](./adr/0002-entrega-e-controle-de-conteudo-digital.md) e as entidades do [Modelo de Dados (DER)](./modelo-dados-der.md).
+Este documento prioriza os **fluxos vigentes do V0** ([ADR-0003](./adr/0003-v0-vitrine-e-checkout-via-whatsapp.md)) e preserva, na segunda parte, os fluxos planejados para evolução futura (**V1 / V2**, [ADR-0001](./adr/0001-arquitetura-geral-do-projeto.md) e [ADR-0002](./adr/0002-entrega-e-controle-de-conteudo-digital.md)).
 
 ---
 
-## Fluxo 1 — Descoberta e Navegação na Loja (Catálogo Sanity)
+# 1. Fluxos do V0 (Foco Atual — Site Vitrine + WhatsApp)
 
-- **Objetivo:** permitir que visitantes naveguem pela vitrine, consultem detalhes, vejam previews seguros e leiam páginas legais com alta performance na edge.
-- **Regra crítica:** apenas imagens de preview (baixa resolução / marca d'água de vitrine) são servidas pelo Sanity CDN; `r2Key` e metadados privados nunca são expostos ao navegador.
+## Fluxo V0.1 — Descoberta e Navegação na Vitrine (Sanity -> Cloudflare)
+
+- **Objetivo:** exibir categorias, produtos, imagens de preview, FAQ e páginas legais com máxima velocidade na edge e custo zero.
+- **Componentes:** Cloudflare Workers + Static Assets, Sanity CMS.
 
 ```mermaid
 flowchart TD
-    V["Visitante (Browser / Mobile)"] --> CF["Cloudflare Workers + Static Assets"]
-    CF -->|"Consulta GROQ (com cache)"| S["Sanity CMS"]
-    S -->|"Categorias, Produtos, Previews Publicos, Paginas Legais"| CF
-    CF -->|"Renderiza Home / Produto / Termos e Privacidade"| V
-    V -->|"Clica em Comprar ou Minha Biblioteca"| AUTH{"Usuario autenticado?"}
-    AUTH -->|"Nao"| F2["Segue para Fluxo 2 (Autenticacao thirdweb)"]
-    AUTH -->|"Sim"| F3["Segue para Fluxo 3 (Checkout) ou Fluxo 4 (Biblioteca)"]
+    V["Cliente (Mobile / Desktop)"] --> CF["Cloudflare Workers + Static Assets"]
+    CF -->|"Leitura GROQ (CDN Sanity)"| S["Sanity CMS (Catalogo, WhatsApp, Paginas Legais)"]
+    S -->|"Produtos, Precos, Previews Publicos"| CF
+    CF -->|"Renderiza Home / Categoria / Produto / FAQ"| V
+    V -->|"Clica em Comprar ou Adicionar ao Carrinho"| F2["Segue para Fluxo V0.2 (Checkout via WhatsApp)"]
+    V -->|"Clica em Tirar Duvida"| WA["Abre WhatsApp da Andreia (Mit) com mensagem contextual"]
 ```
 
 ---
 
-## Fluxo 2 — Autenticação e Criação Automática de Wallet (thirdweb + SIWE)
+## Fluxo V0.2 — Jornada de Checkout via Mensagem Formatada no WhatsApp (Andreia / Mit)
 
-- **Objetivo:** autenticar o cliente com experiência Web2 (e-mail, Google ou passkey), provisionando automaticamente uma In-App Wallet sem exigir MetaMask nem *seed phrase*.
-- **Regra crítica:** a sessão do backend é mantida por cookie JWT `HttpOnly`, `Secure`, `SameSite=Lax`, nunca em `localStorage`.
+- **Objetivo:** fechar o pedido sem fricção técnica, enviando uma mensagem já pronta e estruturada para o WhatsApp da **Andreia (Mit)**, que tira dúvidas, confirma o pagamento e envia manualmente o link do Google Drive.
+- **Sem gateway, sem login obrigatório, sem banco SQL no V0.**
+
+```mermaid
+sequenceDiagram
+    actor C as Cliente
+    participant App as Vitrine mityfofuras (Cloudflare)
+    participant Cart as Carrinho Local (Browser)
+    participant WA as WhatsApp (Andreia / Mit)
+    participant GD as Google Drive (Manual)
+
+    C->>App: Visualiza produto(s) e escolhe quantidade
+    App->>Cart: Atualiza itens no navegador (opcional para 1 item)
+    C->>App: Clica em Pedir pelo WhatsApp
+    App->>App: Formata mensagem (itens, slugs, qtd, valor, link de cada produto, total)
+    App-->>WA: Abre https://wa.me/NUMERO?text=MENSAGEM_CODIFICADA
+    C->>WA: Envia mensagem pronta para a Andreia (Mit)
+    WA-->>C: Tira duvidas e envia chave Pix / combinacao de pagamento
+    C->>WA: Envia comprovante de pagamento
+    WA->>GD: Copia link do arquivo correspondente ao produto
+    WA-->>C: Compartilha o link de download manualmente
+```
+
+### Modelo da Mensagem Formatada (enviada pelo site)
+
+```text
+Olá, Mit! Gostaria de fazer um pedido pelo site mityfofuras:
+
+• 1x Kit Páscoa Fofo (kit-pascoa-fofo) — R$ 29,90
+  https://mityfofuras.com.br/produto/kit-pascoa-fofo
+• 1x Planner 2026 (planner-2026) — R$ 19,90
+  https://mityfofuras.com.br/produto/planner-2026
+
+Total: R$ 49,80
+
+Pode me confirmar os dados para pagamento?
+```
+
+### Tratamento de Casos Simples do V0
+- **1 único produto:** o botão **"Pedir pelo WhatsApp"** na própria página do produto já abre a conversa preenchida sem obrigar a passar pelo carrinho.
+- **Múltiplos produtos:** o carrinho salvo no navegador (`localStorage`) soma os itens e gera uma única mensagem consolidada.
+- **Apenas dúvida:** botão secundário **"Tirar dúvida no WhatsApp"** envia mensagem curta com o nome e link do produto.
+- **Caracteres especiais e acentos:** texto sempre codificado via `encodeURIComponent(...)` para funcionar tanto no WhatsApp Web quanto no Android/iOS.
+
+---
+
+## Fluxo V0.3 — Gestão no Sanity, Seed Padrão e Deploy (GitHub Actions)
+
+- **Objetivo:** manter catálogo e número de WhatsApp atualizados pela Andreia/equipe no Sanity Studio, com ambientes reprodutíveis via seed padrão (`pnpm sanity:seed`) e deploy automático na Cloudflare.
+
+```mermaid
+flowchart TD
+    ADM["Equipe / Andreia (Mit)"] --> SAN["Sanity Studio (Produtos, Precos, Banners, Numero WhatsApp)"]
+    DEV["Dev / GitHub Actions"] --> SEED["Seed idempotente (pnpm sanity:seed)"]
+    SEED --> SAN
+    DEV --> CI["ci.yml (Lint, Typecheck, Testes BDD V0)"]
+    CI --> DEP["deploy.yml (Cloudflare Workers + Static Assets)"]
+    DEP --> LIVE["Loja mityfofuras atualizada no ar"]
+```
+
+---
+
+# 2. Fluxos de Evolução Futura (V1 / V2 — Referência)
+
+> **Nota:** Os fluxos abaixo ficam preservados para quando os gatilhos de evolução da [ADR-0003](./adr/0003-v0-vitrine-e-checkout-via-whatsapp.md) forem atingidos (automação de pagamento, entrega via Cloudflare R2 privado e Web3).
+
+## Fluxo Futuro 1 — Autenticação e Criação Automática de Wallet (thirdweb + SIWE)
 
 ```mermaid
 sequenceDiagram
@@ -50,12 +116,9 @@ sequenceDiagram
 
 ---
 
-## Fluxo 3 — Checkout, Webhook de Pagamento e Liberação do Produto
+## Fluxo Futuro 2 — Checkout Automatizado, Webhook e Liberação de Entitlement
 
-- **Objetivo:** processar a compra e liberar o acesso ao produto digital de forma confiável e idempotente.
-- **Regras críticas:**
-  - O acesso **nunca** é liberado pelo retorno do navegador (redirect), e sim exclusivamente pelo **webhook assinado** do gateway de pagamento.
-  - O webhook é **idempotente** via `orders.provider_order_id` (UNIQUE): reenvios do gateway não duplicam `entitlements`.
+Detalhamento completo em [checkout-webhook-entitlement.md](./checkout-webhook-entitlement.md).
 
 ```mermaid
 sequenceDiagram
@@ -77,11 +140,10 @@ sequenceDiagram
 
     C->>PSP: Conclui pagamento
     PSP->>W: POST /api/webhooks/payment (assinado)
-    W->>W: Valida assinatura criptografica do webhook
-    W->>D1: Verifica se provider_order_id ja foi processado (idempotencia)
-    W->>D1: Atualiza order (status = paid, paid_at)
-    W->>D1: Cria entitlement (status = active, max_downloads = 5)
-    opt Licenca On-Chain (Fase 1)
+    W->>W: Valida assinatura criptografica + Double-Check na API do PSP
+    W->>D1: Verifica idempotencia (webhook_events / provider_order_id)
+    W->>D1: Atualiza order (paid) + cria entitlement (active) em batch atomico
+    opt Licenca On-Chain (ERC-1155)
         W->>QN: Dispara mint ERC-1155 (tokenId) e salva tx_hash
     end
     W-->>PSP: 200 OK
@@ -90,13 +152,7 @@ sequenceDiagram
 
 ---
 
-## Fluxo 4 — Minha Biblioteca e Download Seguro (`GET /api/download/:slug`)
-
-- **Objetivo:** entregar o arquivo privado do R2 apenas para o comprador autenticado, bloqueando links compartilhados e controlando cota de downloads.
-- **Regras críticas:**
-  - Link compartilhado no WhatsApp/Telegram falha imediatamente (`401` sem cookie da wallet compradora ou `403` se outra conta estiver logada).
-  - Resposta sempre inclui `Content-Disposition: attachment` e `Cache-Control: private, no-store`.
-  - Na Fase 1, `HTTP Range` (`206 Partial Content`) em celulares usa chave temporária no KV (TTL 10 min) para contabilizar 1 único download por sessão.
+## Fluxo Futuro 3 — Minha Biblioteca e Download Seguro (`GET /api/download/:slug`)
 
 ```mermaid
 flowchart TD
@@ -105,21 +161,19 @@ flowchart TD
     JWT -->|"Sim"| ENT{"Existe entitlement ativo no D1 para wallet + slug?"}
     ENT -->|"Nao ou status = revoked"| E403["403 Forbidden + log denied"]
     ENT -->|"Sim"| QUOTA{"download_count < max_downloads?"}
-    QUOTA -->|"Nao"| E429["429 Cota excedida (orientar contato suporte) + log denied"]
-    QUOTA -->|"Sim"| RANGE{"Fase 1: ja existe dl_window no KV para este download?"}
+    QUOTA -->|"Nao"| E429["429 Cota excedida + log denied"]
+    QUOTA -->|"Sim"| RANGE{"Ja existe dl_window no KV para este download?"}
     RANGE -->|"Sim (retomada Range)"| STREAM["Busca objeto no Cloudflare R2 privado"]
     RANGE -->|"Nao (novo download)"| INC["Incrementa download_count no D1 + cria dl_window no KV (TTL 10m)"]
     INC --> STREAM
-    STREAM --> WM["Fase 2 (opcional): aplica Social e Forensic Watermark"]
+    STREAM --> WM["V2 (opcional): aplica Social e Forensic Watermark"]
     WM --> LOG["Registra download_logs no D1 (via ctx.waitUntil)"]
     LOG --> RES["200 / 206 Stream (Content-Disposition: attachment, Cache-Control: private, no-store)"]
 ```
 
 ---
 
-## Fluxo 5 — Estorno / Chargeback e Revogação de Acesso
-
-- **Objetivo:** bloquear imediatamente futuros downloads quando um pedido é estornado ou contestado, preservando evidências técnicas de entrega.
+## Fluxo Futuro 4 — Estorno / Chargeback e Revogação de Acesso
 
 ```mermaid
 flowchart TD
@@ -134,37 +188,15 @@ flowchart TD
 
 ---
 
-## Fluxo 6 — Backoffice Criativo e Pipeline `Google Drive -> R2 -> Sanity`
-
-- **Objetivo:** permitir que a equipe continue criando e organizando arquivos no Google Drive, sincronizando de forma segura e determinística para o R2 privado e atualizando o Sanity.
-- **Regras críticas:**
-  - Nome da pasta no Drive = `slug` do produto no Sanity.
-  - Pastas/arquivos com prefixo `_` (`_rascunhos`, `_arquivo-morto`) são ignorados.
-  - Service Account do Google tem permissão exclusivamente **Leitor (`Viewer`)** na pasta raiz `mitfofuras-produtos/`.
+## Fluxo Futuro 5 — Backoffice Criativo e Pipeline `Google Drive -> R2 -> Sanity`
 
 ```mermaid
 flowchart LR
-    C["Criador salva arquivo final em Drive: mitfofuras-produtos/slug/"] --> T["Dispara workflow_dispatch no GitHub Actions (slug opcional)"]
+    C["Criador salva arquivo final em Drive: mityfofuras-produtos/slug/"] --> T["Dispara workflow_dispatch no GitHub Actions (slug opcional)"]
     T --> SA["Autentica Google Service Account (Somente Leitura)"]
     SA --> RC["rclone sincroniza incrementalmente para R2 Privado (ignora _*/**)"]
     RC --> R2["Cloudflare R2 (produtos/slug/arquivo)"]
     R2 --> SC["Script Node/TS calcula metadados e busca produto pelo slug no Sanity"]
     SC --> SAN["Atualiza r2Key, fileSizeBytes, checksumSha256 e syncedAt no Sanity"]
     SAN --> SUM["Publica Job Summary no GitHub Actions (sincronizados, pastas orfas, pendencias)"]
-```
-
----
-
-## Fluxo 7 — Bootstrap de Ambiente (Seed do Sanity + Migrações D1)
-
-- **Objetivo:** subir qualquer ambiente (local, preview, staging ou produção inicial) do zero de forma reprodutível.
-
-```mermaid
-flowchart TD
-    DEV["Engenheiro ou GitHub Actions (workflow_dispatch / deploy)"] --> D1M["1. Aplica migracoes SQL no Cloudflare D1 (wrangler d1 migrations apply)"]
-    D1M --> SEED["2. Executa seed idempotente no Sanity (pnpm sanity:seed)"]
-    SEED --> CHK["Usa _id deterministico + createOrReplace (sem duplicar documentos)"]
-    CHK --> DATA["Popula siteSettings, homePage, categorias, produtos exemplo e paginas legais"]
-    DATA --> DEP["3. Deploy Cloudflare Workers + Static Assets (wrangler deploy)"]
-    DEP --> READY["Ambiente pronto para uso e testes"]
 ```

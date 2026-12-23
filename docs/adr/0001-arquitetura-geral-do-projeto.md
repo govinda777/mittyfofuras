@@ -1,15 +1,19 @@
 # ADR-0001: Arquitetura Geral e Stack do Projeto
 
-- **Status:** Proposta
+- **Status:** Proposta (Evolução Futura — V1 / V2)
 - **Data:** 2026-12-22
-- **Decisores:** Equipe `mitfofuras`
-- **ADRs Relacionadas:** [ADR-0002 — Entrega, Controle de Download e Proteção contra Compartilhamento de Conteúdo Digital](./0002-entrega-e-controle-de-conteudo-digital.md)
+- **Decisores:** Equipe `mityfofuras`
+- **ADRs Relacionadas:**
+  - [ADR-0003 — V0: Site Vitrine com Checkout via WhatsApp (Vigente no Presente)](./0003-v0-vitrine-e-checkout-via-whatsapp.md)
+  - [ADR-0002 — Entrega, Controle de Download e Proteção contra Compartilhamento de Conteúdo Digital](./0002-entrega-e-controle-de-conteudo-digital.md)
+
+> **Escopo Vigente:** Para o lançamento **V0**, vale a [ADR-0003](./0003-v0-vitrine-e-checkout-via-whatsapp.md) (site vitrine + Sanity com seed + checkout via mensagem formatada no WhatsApp da Andreia/Mit). Esta ADR registra a arquitetura alvo para evolução futura (**V1 / V2**).
 
 ---
 
 ## 1. Contexto e Drivers Arquiteturais
 
-O **mitfofuras** é um mini e-commerce voltado à venda de produtos digitais. A arquitetura precisa equilibrar cinco direcionadores principais:
+O **mityfofuras** é um mini e-commerce voltado à venda de produtos digitais. A arquitetura precisa equilibrar cinco direcionadores principais:
 
 1. **Baixo custo fixo operacional:** infraestrutura serverless/edge com cobrança proporcional ao uso e sem custos imprevisíveis de tráfego de saída (egress) ao entregar arquivos digitais.
 2. **Onboarding sem fricção para público geral:** embora utilize identidade e recibos/licenças baseados em Web3 (`thirdweb` + `QuickNode`), o cliente final não deve precisar instalar extensões de carteira (como MetaMask) nem gerenciar *seed phrases*.
@@ -35,7 +39,7 @@ Dentro do ecossistema Cloudflare, há duas opções viáveis:
    - Mesmo perfil de custo e performance global para assets estáticos, com observabilidade e deploy unificados via `wrangler`.
 2. **Opção Alternativa — Separação clássica (Cloudflare Pages + Cloudflare Workers):**
    - **Cloudflare Pages** servindo apenas o storefront (frontend).
-   - **Cloudflare Worker** dedicado para a API e o Gatekeeper de downloads (ex.: `api.mitfofuras...`), conectado via subdomínio ou *Service Bindings*.
+   - **Cloudflare Worker** dedicado para a API e o Gatekeeper de downloads (ex.: `api.mityfofuras...`), conectado via subdomínio ou *Service Bindings*.
    - Útil apenas se houver preferência explícita por ciclos de deploy totalmente independentes entre storefront e API.
 
 #### Serviços complementares da Cloudflare necessários para o e-commerce

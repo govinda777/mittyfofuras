@@ -1,15 +1,19 @@
 # ADR-0002: Entrega, Controle de Download e Proteção contra Compartilhamento de Conteúdo Digital
 
-- **Status:** Proposta
+- **Status:** Proposta (Evolução Futura — V1 / V2)
 - **Data:** 2026-12-22
-- **Decisores:** Equipe `mitfofuras`
-- **ADRs Relacionadas:** [ADR-0001 — Arquitetura Geral e Stack do Projeto](./0001-arquitetura-geral-do-projeto.md)
+- **Decisores:** Equipe `mityfofuras`
+- **ADRs Relacionadas:**
+  - [ADR-0003 — V0: Site Vitrine com Checkout via WhatsApp (Vigente no Presente)](./0003-v0-vitrine-e-checkout-via-whatsapp.md)
+  - [ADR-0001 — Arquitetura Geral e Stack do Projeto](./0001-arquitetura-geral-do-projeto.md)
+
+> **Escopo Vigente:** No **V0**, a entrega do link do Google Drive continua manual pelo WhatsApp da Andreia (Mit), conforme a [ADR-0003](./0003-v0-vitrine-e-checkout-via-whatsapp.md). Esta ADR documenta a evolução técnica de proteção e automação de entrega para **V1 / V2**.
 
 ---
 
 ## 1. Contexto
 
-O **mitfofuras** vende produtos digitais cujos arquivos originais encontram-se atualmente armazenados no **Google Drive**. Como o produto é um bem digital, surge um problema clássico de e-commerce de mídia:
+O **mityfofuras** vende produtos digitais cujos arquivos originais encontram-se atualmente armazenados no **Google Drive**. Como o produto é um bem digital, surge um problema clássico de e-commerce de mídia:
 
 - Precisamos **controlar a capacidade do cliente baixar o conteúdo** (apenas quem comprou, dentro de uma política justa de downloads e com revogação em caso de reembolso/chargeback).
 - Precisamos **impedir ou desestimular o compartilhamento de links** e a redistribuição indevida dos arquivos.
@@ -156,7 +160,7 @@ Para manter o **Google Drive** como origem criativa de forma simples e organizad
 Usar o **`slug` do produto no Sanity** como nome da pasta:
 
 ```text
-mitfofuras-produtos/              <-- Única pasta compartilhada com a Service Account (somente leitura)
+mityfofuras-produtos/              <-- Única pasta compartilhada com a Service Account (somente leitura)
   ├── kit-pascoa-fofo/            <-- Nome exato do `slug` no Sanity
   │     ├── kit-pascoa-fofo.zip   <-- Arquivo final entregue ao cliente
   │     └── _rascunhos/           <-- Prefixo `_` = ignorado pela pipeline
@@ -169,14 +173,14 @@ mitfofuras-produtos/              <-- Única pasta compartilhada com a Service A
 
 ```mermaid
 flowchart LR
-    A["Google Drive (mitfofuras-produtos/slug/)"] -->|"Service Account (Somente Leitura)"| B["GitHub Actions (sync-drive-to-r2.yml)"]
+    A["Google Drive (mityfofuras-produtos/slug/)"] -->|"Service Account (Somente Leitura)"| B["GitHub Actions (sync-drive-to-r2.yml)"]
     B -->|"1. Sync incremental (rclone)"| C["Cloudflare R2 (Bucket Privado)"]
     B -->|"2. Atualiza r2Key, tamanho e hash pelo slug"| D["Sanity CMS"]
     C -->|"3. Streaming autenticado"| E["Cloudflare Worker (/api/download/slug)"]
     E --> F["Cliente (Minha Biblioteca)"]
 ```
 
-1. **Segurança (privilégio mínimo):** criar uma **Google Cloud Service Account** adicionada apenas na pasta `mitfofuras-produtos/` com permissão **Leitor (`Viewer`)**. Segredos isolados no GitHub Actions: `GDRIVE_SA_JSON`, credenciais R2 restritas ao bucket e `SANITY_API_TOKEN`.
+1. **Segurança (privilégio mínimo):** criar uma **Google Cloud Service Account** adicionada apenas na pasta `mityfofuras-produtos/` com permissão **Leitor (`Viewer`)**. Segredos isolados no GitHub Actions: `GDRIVE_SA_JSON`, credenciais R2 restritas ao bucket e `SANITY_API_TOKEN`.
 2. **Disparo controlado (Trigger):** disparo manual (`workflow_dispatch`, com input opcional de `slug` para sincronizar apenas 1 produto ou vazio para todos) + agendamento opcional (`cron` diário). *Evolução futura de UX:* botão "Sincronizar do Drive" direto no Sanity Studio chamando `workflow_dispatch` via API do GitHub.
 3. **Sincronização incremental (`rclone`):** o `rclone` ignora `_*/**`, compara tamanho/hash e transfere apenas arquivos novos ou modificados para `produtos/<slug>/<arquivo>` no **Cloudflare R2 privado**.
 4. **Vínculo e validação no Sanity:** script curto em Node/TS atualiza automaticamente os campos técnicos do produto correspondente pelo `slug` (`r2Key`, `fileSizeBytes`, `checksumSha256`, `syncedAt`) e publica um resumo no *Job Summary* do GitHub Actions apontando pastas órfãs no Drive ou produtos no Sanity sem arquivo.
