@@ -8,6 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "type-check": "tsc --noEmit",
+    "sanity:provision:dry": "node scripts/sanity/provision-sanity.mjs --dry-run",
+    "sanity:provision": "node scripts/sanity/provision-sanity.mjs",
     "sanity:seed:dry": "node scripts/sanity/seed-sanity.mjs --dataset=staging --dry-run",
     "sanity:seed:staging": "node scripts/sanity/seed-sanity.mjs --dataset=staging",
     "sanity:seed:prod": "node scripts/sanity/seed-sanity.mjs --dataset=production --confirm-production",

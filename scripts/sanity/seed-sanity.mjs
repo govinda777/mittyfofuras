@@ -12,10 +12,29 @@
  */
 
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 
 const ROOT = process.cwd();
 const SEED_PATH = path.join(ROOT, 'sanity/seed/default-content.json');
+const INFRA_PATH = path.join(ROOT, 'sanity/sanity.infrastructure.json');
+
+function resolveWriteToken() {
+  if (process.env.SANITY_API_WRITE_TOKEN) return process.env.SANITY_API_WRITE_TOKEN;
+  if (process.env.SANITY_AUTH_TOKEN) return process.env.SANITY_AUTH_TOKEN;
+  const cliConfigPath = path.join(os.homedir(), '.config', 'sanity', 'config.json');
+  if (fs.existsSync(cliConfigPath)) {
+    try {
+      const cfg = JSON.parse(fs.readFileSync(cliConfigPath, 'utf8'));
+      if (typeof cfg.authToken === 'string' && cfg.authToken.trim().length > 0) {
+        return cfg.authToken.trim();
+      }
+    } catch {
+      // Ignora
+    }
+  }
+  return null;
+}
 
 function parseArgs(argv) {
   const opts = {
@@ -135,12 +154,15 @@ async function main() {
     return;
   }
 
-  const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
-  const apiVersion = process.env.NEXT_PUBLIC_SANITY_API_VERSION || '2026-12-01';
-  const token = process.env.SANITY_API_WRITE_TOKEN;
+  const infra = fs.existsSync(INFRA_PATH)
+    ? JSON.parse(fs.readFileSync(INFRA_PATH, 'utf8'))
+    : {};
+  const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || infra.projectId;
+  const apiVersion = process.env.NEXT_PUBLIC_SANITY_API_VERSION || infra.apiVersion || '2026-12-01';
+  const token = resolveWriteToken();
 
   if (!projectId || !token) {
-    console.error('❌ Defina NEXT_PUBLIC_SANITY_PROJECT_ID e SANITY_API_WRITE_TOKEN no .env.local.');
+    console.error('❌ Defina NEXT_PUBLIC_SANITY_PROJECT_ID (ou rode provision-sanity.mjs) e autentique com `npx sanity login`.');
     process.exit(1);
   }
 

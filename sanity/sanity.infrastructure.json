@@ -1,0 +1,37 @@
+{
+  "projectName": "mityfofuras",
+  "projectId": "meroanl7",
+  "apiVersion": "2026-12-01",
+  "datasets": [
+    {
+      "name": "production",
+      "aclMode": "public"
+    },
+    {
+      "name": "staging",
+      "aclMode": "public"
+    }
+  ],
+  "corsOrigins": [
+    {
+      "origin": "http://localhost:3000",
+      "allowCredentials": true
+    },
+    {
+      "origin": "http://localhost:3003",
+      "allowCredentials": true
+    },
+    {
+      "origin": "https://mityfofuras-prod.govinda777.workers.dev",
+      "allowCredentials": true
+    },
+    {
+      "origin": "https://mityfofuras.com.br",
+      "allowCredentials": true
+    },
+    {
+      "origin": "https://www.mityfofuras.com.br",
+      "allowCredentials": true
+    }
+  ]
+}
