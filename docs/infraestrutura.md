@@ -1,4 +1,4 @@
-# Visão Geral de Infraestrutura — mityfofuras
+# Visão Geral de Infraestrutura — mittyfofuras
 
 Este documento apresenta primeiro a **infraestrutura enxuta do V0 (foco atual — US\$ 0/mês)** ([ADR-0003](./adr/0003-v0-vitrine-e-checkout-via-whatsapp.md)) e, na sequência, a **evolução planejada para V1 / V2** ([ADR-0001](./adr/0001-arquitetura-geral-do-projeto.md) e [ADR-0002](./adr/0002-entrega-e-controle-de-conteudo-digital.md)).
 
@@ -13,7 +13,7 @@ Apenas **3 serviços de infra** sustentam todo o V0 (zero banco de dados SQL, ze
 ```mermaid
 flowchart TD
     USER["Cliente (Mobile / Desktop)"] --> WAF["Cloudflare DNS + TLS 1.3"]
-    WAF --> SITE["Cloudflare Workers + Static Assets (Vitrine mityfofuras)"]
+    WAF --> SITE["Cloudflare Workers + Static Assets (Vitrine mittyfofuras)"]
     SITE -->|"Leitura publica GROQ"| SANITY["Sanity CMS (Catalogo, WhatsApp, FAQ, Termos)"]
     USER -->|"Checkout: mensagem formatada (wa.me)"| WA["WhatsApp da Andreia (Mit)"]
     WA -.->|"Envio manual apos confirmacao"| GD["Google Drive (Arquivos Originais)"]
@@ -30,7 +30,7 @@ flowchart TD
 
 | Recurso | Local | Preview (PRs) | Produção (`main`) |
 | --- | --- | --- | --- |
-| **Vitrine** | Dev server local | `wrangler versions upload` | Cloudflare Workers + Static Assets (`mityfofuras.com.br`) |
+| **Vitrine** | Dev server local | `wrangler versions upload` | Cloudflare Workers + Static Assets (`mittyfofuras.com.br`) |
 | **Sanity CMS** | Dataset `development` (via seed) | Dataset `staging` (via seed) | Dataset `production` |
 | **Checkout** | WhatsApp de teste (env var) | WhatsApp de teste (env var) | WhatsApp oficial da Andreia (Mit) |
 | **Entrega de arquivos** | — | — | Google Drive (envio manual pela Andreia) |
@@ -38,7 +38,7 @@ flowchart TD
 ## 1.3. Variáveis e Segredos do V0
 
 **Públicas (build / storefront):**
-- `PUBLIC_APP_URL` — URL canônica (ex.: `https://mityfofuras.com.br`).
+- `PUBLIC_APP_URL` — URL canônica (ex.: `https://mittyfofuras.com.br`).
 - `PUBLIC_SANITY_PROJECT_ID` e `PUBLIC_SANITY_DATASET` — projeto e dataset do Sanity.
 - `PUBLIC_WHATSAPP_NUMBER` — fallback caso o número não esteja preenchido em `siteSettings.whatsappNumber` no Sanity (formato DDI+DDD+número, apenas dígitos).
 
@@ -117,7 +117,7 @@ flowchart TD
 ## 2.3. Segredos Adicionais na Evolução (V1 / V2)
 
 - **Cloudflare Worker (`wrangler secret put`):** `THIRDWEB_SECRET_KEY`, `AUTH_JWT_SECRET`, `PSP_API_KEY`, `PSP_WEBHOOK_SECRET`, `ADMIN_API_TOKEN`, `QUICKNODE_RPC_URL` (V1/V2), `WATERMARK_HMAC_SECRET` (V2).
-- **GitHub Actions (`sync-drive-to-r2.yml`):** `GDRIVE_SA_JSON` (Service Account *read-only* na pasta `mityfofuras-produtos/`), `R2_ACCESS_KEY_ID` e `R2_SECRET_ACCESS_KEY`.
+- **GitHub Actions (`sync-drive-to-r2.yml`):** `GDRIVE_SA_JSON` (Service Account *read-only* na pasta `mittyfofuras-produtos/`), `R2_ACCESS_KEY_ID` e `R2_SECRET_ACCESS_KEY`.
 
 ## 2.4. Estimativa de Custos por Estágio
 

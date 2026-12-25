@@ -2,8 +2,8 @@
 
 - **Status:** Aceita (V0 — Presente)
 - **Data:** 2026-12-23
-- **Decisores:** Equipe `mityfofuras`
-- **Protótipo Visual (Google Stitch):** [Abrir protótipo do mityfofuras](https://stitch.google.com/projects/17969473655375857095)
+- **Decisores:** Equipe `mittyfofuras`
+- **Protótipo Visual (Google Stitch):** [Abrir protótipo do mittyfofuras](https://stitch.google.com/projects/17969473655375857095)
 - **ADRs Relacionadas:**
   - [ADR-0001 — Arquitetura Geral e Stack do Projeto (Futuro — V1/V2)](./0001-arquitetura-geral-do-projeto.md)
   - [ADR-0002 — Entrega, Controle de Download e Proteção contra Compartilhamento (Futuro — V1/V2)](./0002-entrega-e-controle-de-conteudo-digital.md)
@@ -12,7 +12,7 @@
 
 ## 1. Contexto
 
-O **mityfofuras** precisa colocar sua loja no ar de forma rápida, simples e com custo fixo mínimo, validando o catálogo e a jornada de compra antes de investir em automação pesada.
+O **mittyfofuras** precisa colocar sua loja no ar de forma rápida, simples e com custo fixo mínimo, validando o catálogo e a jornada de compra antes de investir em automação pesada.
 
 Hoje, a operação comercial já funciona de forma direta e humanizada:
 - Os arquivos originais ficam organizados no **Google Drive**.
@@ -37,12 +37,12 @@ Para o **V0 (presente)**, adotamos uma arquitetura **mínima e focada em convers
 ### Exemplo da Mensagem Formatada (WhatsApp)
 
 ```text
-Olá, Mit! Gostaria de fazer um pedido pelo site mityfofuras:
+Olá, Mit! Gostaria de fazer um pedido pelo site mittyfofuras:
 
 • 1x Kit Páscoa Fofo (kit-pascoa-fofo) — R$ 29,90
-  https://mityfofuras.com.br/produto/kit-pascoa-fofo
+  https://mittyfofuras.com.br/produto/kit-pascoa-fofo
 • 1x Planner 2026 (planner-2026) — R$ 19,90
-  https://mityfofuras.com.br/produto/planner-2026
+  https://mittyfofuras.com.br/produto/planner-2026
 
 Total: R$ 49,80
 

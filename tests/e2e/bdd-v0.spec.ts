@@ -1,13 +1,13 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('BDD — mityfofuras V0 (Vitrine, Base Privada SQL e Checkout WhatsApp)', () => {
+test.describe('BDD — mittyfofuras V0 (Vitrine, Base Privada SQL e Checkout WhatsApp)', () => {
   test('Jornada 1: Vitrine pública, detalhes do produto sem vazar link do Drive, SEO e páginas legais', async ({
     page,
     request,
   }) => {
-    await test.step('Dado que o visitante acessa a página inicial da mityfofuras', async () => {
+    await test.step('Dado que o visitante acessa a página inicial da mittyfofuras', async () => {
       await page.goto('/');
-      await expect(page).toHaveTitle(/mityfofuras/i);
+      await expect(page).toHaveTitle(/mittyfofuras/i);
       await expect(page.getByTestId('product-card-kit-pascoa-fofo')).toBeVisible();
       await expect(page.getByTestId('product-card-planner-2026-floral')).toBeVisible();
     });
@@ -34,7 +34,7 @@ test.describe('BDD — mityfofuras V0 (Vitrine, Base Privada SQL e Checkout What
       expect(health.status()).toBe(200);
       const healthJson = await health.json();
       expect(healthJson.status).toBe('ok');
-      expect(healthJson.service).toBe('mityfofuras');
+      expect(healthJson.service).toBe('mittyfofuras');
 
       const robotsRes = await request.get('/robots.txt');
       expect(robotsRes.status()).toBe(200);

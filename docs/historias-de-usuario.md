@@ -1,4 +1,4 @@
-# Histórias de Usuário e Backlog — mityfofuras
+# Histórias de Usuário e Backlog — mittyfofuras
 
 Este documento separa claramente o **backlog prioritário do V0 (foco atual)** ([ADR-0003](./adr/0003-v0-vitrine-e-checkout-via-whatsapp.md)) do **backlog de evolução futura (V1 / V2)** ([ADR-0001](./adr/0001-arquitetura-geral-do-projeto.md) e [ADR-0002](./adr/0002-entrega-e-controle-de-conteudo-digital.md)).
 

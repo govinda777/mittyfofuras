@@ -1,4 +1,4 @@
-# Roteiro de Implementação, Testes Manuais e BDD — mityfofuras (V0)
+# Roteiro de Implementação, Testes Manuais e BDD — mittyfofuras (V0)
 
 Este roteiro foca **100% no V0 (lançamento rápido e simples)** definido na [ADR-0003](./adr/0003-v0-vitrine-e-checkout-via-whatsapp.md): **site vitrine na Cloudflare + Sanity CMS com arquivo seed padrão + checkout via mensagem formatada no WhatsApp da Andreia (Mit)**, seguindo o [Protótipo Visual no Google Stitch](https://stitch.google.com/projects/17969473655375857095).
 
@@ -50,12 +50,12 @@ tests/bdd/features/
 ```gherkin
 # language: pt
 @v0 @e2e
-Funcionalidade: Fundação do site vitrine mityfofuras na Cloudflare
+Funcionalidade: Fundação do site vitrine mittyfofuras na Cloudflare
 
   Cenário: Carregar a página inicial com layout responsivo e metadados básicos
     Quando o visitante acessa "/"
     Então o status HTTP deve ser 200
-    E o título da página contém "mityfofuras"
+    E o título da página contém "mittyfofuras"
     E não há erro de console ou rolagem horizontal em viewport mobile
 ```
 

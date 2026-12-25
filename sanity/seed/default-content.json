@@ -2,14 +2,14 @@
   "siteSettings": {
     "_id": "siteSettings",
     "_type": "siteSettings",
-    "storeName": "mityfofuras",
+    "storeName": "mittyfofuras",
     "whatsappNumber": "5511953194227",
-    "seoTitle": "mityfofuras | Kits Digitais, Papelaria Criativa e Moldes Prontos",
+    "seoTitle": "mittyfofuras | Kits Digitais, Papelaria Criativa e Moldes Prontos",
     "seoDescription": "Kits digitais, planners, etiquetas escolares e papelaria personalizada pronta para imprimir. Escolha na vitrine e finalize rapidinho pelo WhatsApp da Mit.",
-    "canonicalUrl": "https://mityfofuras.com.br",
-    "instagramUrl": "https://instagram.com/mityfofuras",
-    "supportEmail": "contato@mityfofuras.com.br",
-    "companyFooter": "mityfofuras · Produtos Digitais Criativos · Atendimento humano via WhatsApp"
+    "canonicalUrl": "https://mittyfofuras.com.br",
+    "instagramUrl": "https://instagram.com/mittyfofuras",
+    "supportEmail": "contato@mittyfofuras.com.br",
+    "companyFooter": "mittyfofuras · Produtos Digitais Criativos · Atendimento humano via WhatsApp"
   },
   "homePage": {
     "_id": "homePage",
@@ -39,7 +39,7 @@
       },
       {
         "question": "Os produtos são físicos ou digitais?",
-        "answer": "Todos os produtos da mityfofuras são 100% digitais (PDF, PNG e/ou SVG), prontos para baixar e imprimir quantas vezes quiser para uso pessoal ou artesanal conforme a licença."
+        "answer": "Todos os produtos da mittyfofuras são 100% digitais (PDF, PNG e/ou SVG), prontos para baixar e imprimir quantas vezes quiser para uso pessoal ou artesanal conforme a licença."
       },
       {
         "question": "Posso tirar dúvidas antes de pagar?",
@@ -168,7 +168,7 @@
       "sections": [
         {
           "heading": "1. Natureza dos Produtos",
-          "content": "Todos os itens anunciados na mityfofuras são produtos digitais entregues eletronicamente após confirmação do pagamento no atendimento via WhatsApp. Nenhum item físico é enviado pelos Correios."
+          "content": "Todos os itens anunciados na mittyfofuras são produtos digitais entregues eletronicamente após confirmação do pagamento no atendimento via WhatsApp. Nenhum item físico é enviado pelos Correios."
         },
         {
           "heading": "2. Pedido pelo WhatsApp e Entrega",
@@ -189,7 +189,7 @@
       "sections": [
         {
           "heading": "1. Minimização de Dados no V0",
-          "content": "Na versão atual da vitrine mityfofuras, não exigimos cadastro nem login para navegar. O carrinho de compras fica salvo apenas no navegador (localStorage) do seu dispositivo. Ao clicar em \"Pedir pelo WhatsApp\", registramos apenas o resumo técnico do pedido (código, itens e valor) para agilizar seu atendimento."
+          "content": "Na versão atual da vitrine mittyfofuras, não exigimos cadastro nem login para navegar. O carrinho de compras fica salvo apenas no navegador (localStorage) do seu dispositivo. Ao clicar em \"Pedir pelo WhatsApp\", registramos apenas o resumo técnico do pedido (código, itens e valor) para agilizar seu atendimento."
         },
         {
           "heading": "2. Atendimento via WhatsApp e Envio de Arquivos",
@@ -197,7 +197,7 @@
         },
         {
           "heading": "3. Seus Direitos (LGPD — Lei nº 13.709/2018)",
-          "content": "Você pode solicitar acesso, correção ou eliminação de informações relacionadas ao seu atendimento entrando em contato pelo e-mail contato@mityfofuras.com.br."
+          "content": "Você pode solicitar acesso, correção ou eliminação de informações relacionadas ao seu atendimento entrando em contato pelo e-mail contato@mittyfofuras.com.br."
         }
       ]
     }

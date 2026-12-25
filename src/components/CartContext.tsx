@@ -3,7 +3,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import type { CartItem, ProductData } from '@/types/catalog';
 
-const STORAGE_KEY = 'mityfofuras_cart_v0';
+const STORAGE_KEY = 'mittyfofuras_cart_v0';
 
 interface CartContextValue {
   items: CartItem[];

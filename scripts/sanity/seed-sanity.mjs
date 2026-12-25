@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Sanity Idempotent Seed CLI — mityfofuras (V0)
+ * Sanity Idempotent Seed CLI — mittyfofuras (V0)
  *
  * Popula siteSettings, homePage, categories, products e legalPages
  * usando _id determinísticos (createOrReplace — sem duplicar documentos).
@@ -144,7 +144,7 @@ async function main() {
   const mutations = buildMutations(seed);
 
   console.log(
-    `🌱 mityfofuras Sanity Seed (${opts.dataset}) — ${mutations.length} documentos determinísticos validados`
+    `🌱 mittyfofuras Sanity Seed (${opts.dataset}) — ${mutations.length} documentos determinísticos validados`
   );
 
   if (opts.dryRun) {

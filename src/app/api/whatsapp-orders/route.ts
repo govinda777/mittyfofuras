@@ -60,7 +60,7 @@ export async function POST(request: Request) {
     }
 
     const orderCode = generateOrderCode();
-    const baseUrl = settings.canonicalUrl || 'https://mityfofuras.com.br';
+    const baseUrl = settings.canonicalUrl || 'https://mittyfofuras.com.br';
     const message = formatWhatsAppOrderMessage({
       orderCode,
       baseUrl,

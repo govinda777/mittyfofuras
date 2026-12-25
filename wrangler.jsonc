@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "main": ".open-next/worker.js",
-  "name": "mityfofuras-prod",
+  "name": "mittyfofuras-prod",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
@@ -11,26 +11,26 @@
   "services": [
     {
       "binding": "WORKER_SELF_REFERENCE",
-      "service": "mityfofuras-prod"
+      "service": "mittyfofuras-prod"
     }
   ],
   "observability": {
     "enabled": true
   },
   "vars": {
-    "NEXT_PUBLIC_SANITY_PROJECT_ID": "meroanl7",
+    "NEXT_PUBLIC_SANITY_PROJECT_ID": "zpt77o2a",
     "NEXT_PUBLIC_SANITY_DATASET": "production",
     "NEXT_PUBLIC_SANITY_API_VERSION": "2026-12-01",
     "NEXT_PUBLIC_WHATSAPP_NUMBER": "5511953194227",
-    "PUBLIC_APP_URL": "https://mityfofuras.com.br",
-    "NEXT_PUBLIC_DPO_EMAIL": "contato@mityfofuras.com.br"
+    "PUBLIC_APP_URL": "https://mittyfofuras.com.br",
+    "NEXT_PUBLIC_DPO_EMAIL": "contato@mittyfofuras.com.br"
   }
   // Para ativar persistencia SQL no Cloudflare D1, crie o banco com
-  // `wrangler d1 create mityfofuras-db-prod` e descomente abaixo:
+  // `wrangler d1 create mittyfofuras-db-prod` e descomente abaixo:
   // "d1_databases": [
   //   {
   //     "binding": "DB",
-  //     "database_name": "mityfofuras-db-prod",
+  //     "database_name": "mittyfofuras-db-prod",
   //     "database_id": "<SUBSTITUIR_PELO_DATABASE_ID>",
   //     "migrations_dir": "db/migrations"
   //   }

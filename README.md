@@ -1,10 +1,10 @@
-# mityfofuras
+# mittyfofuras
 
 ![Design](https://img.shields.io/badge/prot%C3%B3tipo-Google%20Stitch-5c6bc0?style=flat-square)
 
 Mini e-commerce de produtos digitais criativos (**V0 — Vitrine + Sanity CMS com seed + Checkout via mensagem formatada no WhatsApp da Andreia/Mit + registro de pedidos no Cloudflare D1**).
 
-- **Protótipo Visual (Google Stitch):** [Abrir protótipo do mityfofuras](https://stitch.google.com/projects/17969473655375857095)
+- **Protótipo Visual (Google Stitch):** [Abrir protótipo do mittyfofuras](https://stitch.google.com/projects/17969473655375857095)
 
 ## Stack (V0)
 

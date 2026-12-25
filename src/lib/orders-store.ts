@@ -12,14 +12,14 @@ interface D1DatabaseLike {
 }
 
 const globalForOrders = globalThis as typeof globalThis & {
-  __mityfofurasOrdersStore?: Map<string, WhatsAppOrderRecord>;
+  __mittyfofurasOrdersStore?: Map<string, WhatsAppOrderRecord>;
 };
 
 function getMemoryStore(): Map<string, WhatsAppOrderRecord> {
-  if (!globalForOrders.__mityfofurasOrdersStore) {
-    globalForOrders.__mityfofurasOrdersStore = new Map<string, WhatsAppOrderRecord>();
+  if (!globalForOrders.__mittyfofurasOrdersStore) {
+    globalForOrders.__mittyfofurasOrdersStore = new Map<string, WhatsAppOrderRecord>();
   }
-  return globalForOrders.__mityfofurasOrdersStore;
+  return globalForOrders.__mittyfofurasOrdersStore;
 }
 
 async function getD1Binding(): Promise<D1DatabaseLike | null> {

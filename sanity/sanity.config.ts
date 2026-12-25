@@ -7,7 +7,7 @@ const SINGLETON_TYPES = new Set(['siteSettings', 'homePage']);
 
 const structure = (S: StructureBuilder) =>
   S.list()
-    .title('mityfofuras · Painel Editorial')
+    .title('mittyfofuras · Painel Editorial')
     .items([
       S.listItem()
         .title('Configurações da Loja & WhatsApp')
@@ -35,7 +35,7 @@ export default defineConfig({
   basePath: studioUrl,
   projectId: projectId || 'demo-project',
   dataset,
-  title: `mityfofuras (${dataset})`,
+  title: `mittyfofuras (${dataset})`,
   schema,
   plugins: [structureTool({ structure })],
 });

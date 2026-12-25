@@ -7,7 +7,7 @@ export async function GET() {
   return NextResponse.json(
     {
       status: 'ok',
-      service: 'mityfofuras',
+      service: 'mittyfofuras',
       version: 'v0',
       sanityConfigured: isSanityConfigured,
       dbMode,

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 
-const BASE_URL = (process.env.PUBLIC_APP_URL || 'https://mityfofuras.com.br').replace(/\/$/, '');
+const BASE_URL = (process.env.PUBLIC_APP_URL || 'https://mittyfofuras.com.br').replace(/\/$/, '');
 
 export default function robots(): MetadataRoute.Robots {
   return {

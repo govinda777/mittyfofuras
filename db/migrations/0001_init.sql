@@ -1,4 +1,4 @@
--- Migração inicial mityfofuras V0 (Carrinho Híbrido + Pedidos via WhatsApp no Cloudflare D1)
+-- Migração inicial mittyfofuras V0 (Carrinho Híbrido + Pedidos via WhatsApp no Cloudflare D1)
 
 CREATE TABLE IF NOT EXISTS orders (
   id TEXT PRIMARY KEY,

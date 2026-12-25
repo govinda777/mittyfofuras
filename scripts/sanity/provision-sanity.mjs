@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Sanity IaC Provisioning CLI — mityfofuras
+ * Sanity IaC Provisioning CLI — mittyfofuras
  *
  * Reconcilia declarativamente o projeto Sanity a partir de `sanity/sanity.infrastructure.json`:
  * - Criação do projeto (`--create-project`) caso `projectId` ainda esteja vazio

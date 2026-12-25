@@ -1,6 +1,6 @@
 {
-  "projectName": "mityfofuras",
-  "projectId": "meroanl7",
+  "projectName": "mittyfofuras",
+  "projectId": "zpt77o2a",
   "apiVersion": "2026-12-01",
   "datasets": [
     {
@@ -22,15 +22,15 @@
       "allowCredentials": true
     },
     {
-      "origin": "https://mityfofuras-prod.govinda777.workers.dev",
+      "origin": "https://mittyfofuras-prod.govinda777.workers.dev",
       "allowCredentials": true
     },
     {
-      "origin": "https://mityfofuras.com.br",
+      "origin": "https://mittyfofuras.com.br",
       "allowCredentials": true
     },
     {
-      "origin": "https://www.mityfofuras.com.br",
+      "origin": "https://www.mittyfofuras.com.br",
       "allowCredentials": true
     }
   ]

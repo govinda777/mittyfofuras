@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { fetchProducts } from '@/lib/sanity';
 
-const BASE_URL = (process.env.PUBLIC_APP_URL || 'https://mityfofuras.com.br').replace(/\/$/, '');
+const BASE_URL = (process.env.PUBLIC_APP_URL || 'https://mittyfofuras.com.br').replace(/\/$/, '');
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const products = await fetchProducts();

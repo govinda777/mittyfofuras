@@ -26,7 +26,7 @@ export function Header({ whatsappNumber }: { whatsappNumber: string }) {
           />
           <div className="leading-tight">
             <span className="block font-serif text-xl font-semibold tracking-tight">
-              mityfofuras
+              mittyfofuras
             </span>
             <span className="hidden text-[11px] font-semibold text-cacau-suave sm:block">
               Fofuras em Papel

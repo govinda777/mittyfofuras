@@ -1,6 +1,6 @@
-# Registros de Decisões Arquiteturais (ADRs) — mityfofuras
+# Registros de Decisões Arquiteturais (ADRs) — mittyfofuras
 
-Este diretório documenta as decisões arquiteturais relevantes do projeto **mityfofuras** (e-commerce de produtos digitais), seguindo a convenção **MADR** (*Markdown Architectural Decision Records*).
+Este diretório documenta as decisões arquiteturais relevantes do projeto **mittyfofuras** (e-commerce de produtos digitais), seguindo a convenção **MADR** (*Markdown Architectural Decision Records*).
 
 ## Índice de ADRs
 

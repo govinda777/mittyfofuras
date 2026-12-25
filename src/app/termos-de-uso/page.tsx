@@ -4,8 +4,8 @@ import { ArrowLeft, FileText } from 'lucide-react';
 import { fetchLegalPage, fetchSiteSettings } from '@/lib/sanity';
 
 export const metadata: Metadata = {
-  title: 'Termos de Uso e Licença Digital | mityfofuras',
-  description: 'Termos de uso, pedidos pelo WhatsApp e licença dos arquivos digitais mityfofuras.',
+  title: 'Termos de Uso e Licença Digital | mittyfofuras',
+  description: 'Termos de uso, pedidos pelo WhatsApp e licença dos arquivos digitais mittyfofuras.',
 };
 
 export default async function TermsPage() {

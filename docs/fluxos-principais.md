@@ -1,4 +1,4 @@
-# Principais Fluxos do Sistema — mityfofuras
+# Principais Fluxos do Sistema — mittyfofuras
 
 Este documento prioriza os **fluxos vigentes do V0** ([ADR-0003](./adr/0003-v0-vitrine-e-checkout-via-whatsapp.md)) e preserva, na segunda parte, os fluxos planejados para evolução futura (**V1 / V2**, [ADR-0001](./adr/0001-arquitetura-geral-do-projeto.md) e [ADR-0002](./adr/0002-entrega-e-controle-de-conteudo-digital.md)).
 
@@ -31,7 +31,7 @@ flowchart TD
 ```mermaid
 sequenceDiagram
     actor C as Cliente
-    participant App as Vitrine mityfofuras (Cloudflare)
+    participant App as Vitrine mittyfofuras (Cloudflare)
     participant Cart as Carrinho Local (Browser)
     participant WA as WhatsApp (Andreia / Mit)
     participant GD as Google Drive (Manual)
@@ -51,12 +51,12 @@ sequenceDiagram
 ### Modelo da Mensagem Formatada (enviada pelo site)
 
 ```text
-Olá, Mit! Gostaria de fazer um pedido pelo site mityfofuras:
+Olá, Mit! Gostaria de fazer um pedido pelo site mittyfofuras:
 
 • 1x Kit Páscoa Fofo (kit-pascoa-fofo) — R$ 29,90
-  https://mityfofuras.com.br/produto/kit-pascoa-fofo
+  https://mittyfofuras.com.br/produto/kit-pascoa-fofo
 • 1x Planner 2026 (planner-2026) — R$ 19,90
-  https://mityfofuras.com.br/produto/planner-2026
+  https://mittyfofuras.com.br/produto/planner-2026
 
 Total: R$ 49,80
 
@@ -82,7 +82,7 @@ flowchart TD
     SEED --> SAN
     DEV --> CI["ci.yml (Lint, Typecheck, Testes BDD V0)"]
     CI --> DEP["deploy.yml (Cloudflare Workers + Static Assets)"]
-    DEP --> LIVE["Loja mityfofuras atualizada no ar"]
+    DEP --> LIVE["Loja mittyfofuras atualizada no ar"]
 ```
 
 ---
@@ -192,7 +192,7 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    C["Criador salva arquivo final em Drive: mityfofuras-produtos/slug/"] --> T["Dispara workflow_dispatch no GitHub Actions (slug opcional)"]
+    C["Criador salva arquivo final em Drive: mittyfofuras-produtos/slug/"] --> T["Dispara workflow_dispatch no GitHub Actions (slug opcional)"]
     T --> SA["Autentica Google Service Account (Somente Leitura)"]
     SA --> RC["rclone sincroniza incrementalmente para R2 Privado (ignora _*/**)"]
     RC --> R2["Cloudflare R2 (produtos/slug/arquivo)"]

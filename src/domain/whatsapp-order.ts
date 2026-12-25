@@ -25,8 +25,8 @@ export function formatWhatsAppOrderMessage(input: {
 }): string {
   const cleanBase = input.baseUrl.replace(/\/$/, '');
   const header = input.orderCode
-    ? `Olá, Mit! Gostaria de confirmar o pedido #${input.orderCode} pelo site mityfofuras:`
-    : 'Olá, Mit! Gostaria de fazer um pedido pelo site mityfofuras:';
+    ? `Olá, Mit! Gostaria de confirmar o pedido #${input.orderCode} pelo site mittyfofuras:`
+    : 'Olá, Mit! Gostaria de fazer um pedido pelo site mittyfofuras:';
 
   let totalCents = 0;
   const itemLines = input.items.map((item) => {
@@ -68,6 +68,6 @@ export function buildProductQuestionUrl(
 export function buildGeneralQuestionUrl(whatsappNumber: string): string {
   return buildWhatsAppUrl(
     whatsappNumber,
-    'Olá, Mit! Vim pelo site mityfofuras e gostaria de tirar uma dúvida.'
+    'Olá, Mit! Vim pelo site mittyfofuras e gostaria de tirar uma dúvida.'
   );
 }

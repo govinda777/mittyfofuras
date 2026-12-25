@@ -1,4 +1,4 @@
-# Modelo de Dados e Entidade-Relacionamento (DER) — mityfofuras
+# Modelo de Dados e Entidade-Relacionamento (DER) — mittyfofuras
 
 Este documento apresenta primeiro o **Modelo de Dados e DER do V0 (foco atual — sem banco SQL)** conforme a [ADR-0003](./adr/0003-v0-vitrine-e-checkout-via-whatsapp.md), e na segunda parte preserva o **DER relacional de evolução futura (V1 / V2)** com Cloudflare D1, R2, KV e Web3 ([ADR-0001](./adr/0001-arquitetura-geral-do-projeto.md) e [ADR-0002](./adr/0002-entrega-e-controle-de-conteudo-digital.md)).
 
@@ -13,10 +13,10 @@ No **V0**, o projeto **não utiliza banco de dados SQL (Cloudflare D1)**, nem R2
 | Camada / Local | Persistência | Dados Armazenados | Visibilidade / Segurança |
 | --- | --- | --- | --- |
 | **Sanity CMS** | Persistente (CMS Headless) | `siteSettings`, `homePage`, `category`, `product`, `legalPage` e imagens de preview (`sanityImageAsset`). | **Público (CDN / API GROQ no plano Free).** **Nunca** armazenar link do Google Drive nem dados pessoais (PII) aqui. |
-| **Navegador do Cliente (`localStorage`)** | Efêmero (local por dispositivo) | `mityfofuras_cart_v0` (itens adicionados ao carrinho e quantidades). | **Privado ao navegador do visitante** (sem envio a backend próprio). |
-| **Google Drive da Andreia (Mit)** | Persistente (Backoffice manual) | Pastas `mityfofuras-produtos/<slug>/` com os arquivos digitais entregáveis e `_rascunhos/` isolados. | **Privado** (compartilhado manualmente pela Andreia após pagamento no WhatsApp). |
+| **Navegador do Cliente (`localStorage`)** | Efêmero (local por dispositivo) | `mittyfofuras_cart_v0` (itens adicionados ao carrinho e quantidades). | **Privado ao navegador do visitante** (sem envio a backend próprio). |
+| **Google Drive da Andreia (Mit)** | Persistente (Backoffice manual) | Pastas `mittyfofuras-produtos/<slug>/` com os arquivos digitais entregáveis e `_rascunhos/` isolados. | **Privado** (compartilhado manualmente pela Andreia após pagamento no WhatsApp). |
 
-> **Regra crítica de segurança no V0 (Sanity Free):** no plano gratuito do Sanity, o dataset é **público**. Portanto, a entidade `PRODUCT` **nunca** deve ter um campo com o link compartilhável do Google Drive. A ligação entre o produto na vitrine e o arquivo no Drive é **lógica pelo `slug`** (ex.: produto `kit-pascoa-fofo` <-> pasta `mityfofuras-produtos/kit-pascoa-fofo/`).
+> **Regra crítica de segurança no V0 (Sanity Free):** no plano gratuito do Sanity, o dataset é **público**. Portanto, a entidade `PRODUCT` **nunca** deve ter um campo com o link compartilhável do Google Drive. A ligação entre o produto na vitrine e o arquivo no Drive é **lógica pelo `slug`** (ex.: produto `kit-pascoa-fofo` <-> pasta `mittyfofuras-produtos/kit-pascoa-fofo/`).
 
 ---
 
@@ -128,7 +128,7 @@ erDiagram
 | **`product`** | `product-<slug>` | `title`, `slug` (único, kebab-case — **mesmo nome da pasta no Google Drive**), `category` (referência), `price_cents` (inteiro > 0, evita erro de ponto flutuante), `description`, `formats[]` (ex.: `["PDF", "PNG"]`), `preview_images[]` (mínimo 1 preview público), `featured`, `active`. **Proibido armazenar URL do Google Drive.** |
 | **`legalPage`** | `legal-termos-de-uso`, `legal-politica-de-privacidade` | `slug` (`termos-de-uso` ou `politica-de-privacidade`), `title`, `body` (Portable Text), `updated_at`. |
 
-### Estado Efêmero no Navegador (`localStorage["mityfofuras_cart_v0"]`)
+### Estado Efêmero no Navegador (`localStorage["mittyfofuras_cart_v0"]`)
 
 ```json
 {
@@ -169,7 +169,7 @@ erDiagram
 | **Cloudflare D1 (SQLite)** | Banco relacional transacional e auditoria | `users`, `orders`, `order_items`, `entitlements`, `download_logs`, `webhook_events`, `sync_runs`. | **Privado** (binding exclusivo do Worker). |
 | **Cloudflare R2** | Object Storage de binários entregáveis | `produtos/<slug>/<arquivo>` e, na V2, `watermarked/<order_id>/<arquivo>` (lifecycle 24h). | **100% Privado** (leitura exclusiva via Worker Gatekeeper). |
 | **Cloudflare KV** | Cache efêmero e janelas temporárias (TTL) | `dl_window:*`, `rpc_balance:*`, `rate_limit:*`. | **Privado** (efêmero). |
-| **Google Drive** | Backoffice / Origem criativa | `mityfofuras-produtos/<slug>/` + `_rascunhos/` (ignorados). | **Privado** (pipeline acessa com Service Account *read-only*). |
+| **Google Drive** | Backoffice / Origem criativa | `mittyfofuras-produtos/<slug>/` + `_rascunhos/` (ignorados). | **Privado** (pipeline acessa com Service Account *read-only*). |
 | **thirdweb + Blockchain (QuickNode RPC)** | Identidade, Wallet e prova on-chain | In-App Wallets / SIWE + contrato **ERC-1155** (`(walletAddress, tokenId) -> balance`). | Wallet do cliente; saldo ERC-1155 público on-chain (sem PII). |
 
 ### Fronteiras de Dados (V1 / V2)
@@ -193,7 +193,7 @@ flowchart TD
     end
 
     subgraph Origem["Origem Criativa (Backoffice)"]
-        GD["Google Drive (mityfofuras-produtos/slug/)"]
+        GD["Google Drive (mittyfofuras-produtos/slug/)"]
     end
 
     subgraph Web3["Identidade e On-Chain"]

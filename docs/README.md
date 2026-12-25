@@ -1,6 +1,6 @@
-# Documentação do Projeto — mityfofuras
+# Documentação do Projeto — mittyfofuras
 
-Porta de entrada para a documentação do **mityfofuras**, separada entre o **foco atual (V0)** e as **decisões de evolução futura (V1 / V2)**.
+Porta de entrada para a documentação do **mittyfofuras**, separada entre o **foco atual (V0)** e as **decisões de evolução futura (V1 / V2)**.
 
 ## Foco Atual — V0 (Site Vitrine + Checkout via WhatsApp)
 

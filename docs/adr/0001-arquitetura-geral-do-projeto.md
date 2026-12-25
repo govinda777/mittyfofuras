@@ -2,8 +2,8 @@
 
 - **Status:** Proposta (Evolução Futura — V1 / V2)
 - **Data:** 2026-12-22
-- **Decisores:** Equipe `mityfofuras`
-- **Protótipo Visual (Google Stitch):** [Abrir protótipo do mityfofuras](https://stitch.google.com/projects/17969473655375857095)
+- **Decisores:** Equipe `mittyfofuras`
+- **Protótipo Visual (Google Stitch):** [Abrir protótipo do mittyfofuras](https://stitch.google.com/projects/17969473655375857095)
 - **ADRs Relacionadas:**
   - [ADR-0003 — V0: Site Vitrine com Checkout via WhatsApp (Vigente no Presente)](./0003-v0-vitrine-e-checkout-via-whatsapp.md)
   - [ADR-0002 — Entrega, Controle de Download e Proteção contra Compartilhamento de Conteúdo Digital](./0002-entrega-e-controle-de-conteudo-digital.md)
@@ -14,7 +14,7 @@
 
 ## 1. Contexto e Drivers Arquiteturais
 
-O **mityfofuras** é um mini e-commerce voltado à venda de produtos digitais. A arquitetura precisa equilibrar cinco direcionadores principais:
+O **mittyfofuras** é um mini e-commerce voltado à venda de produtos digitais. A arquitetura precisa equilibrar cinco direcionadores principais:
 
 1. **Baixo custo fixo operacional:** infraestrutura serverless/edge com cobrança proporcional ao uso e sem custos imprevisíveis de tráfego de saída (egress) ao entregar arquivos digitais.
 2. **Onboarding sem fricção para público geral:** embora utilize identidade e recibos/licenças baseados em Web3 (`thirdweb` + `QuickNode`), o cliente final não deve precisar instalar extensões de carteira (como MetaMask) nem gerenciar *seed phrases*.
@@ -40,7 +40,7 @@ Dentro do ecossistema Cloudflare, há duas opções viáveis:
    - Mesmo perfil de custo e performance global para assets estáticos, com observabilidade e deploy unificados via `wrangler`.
 2. **Opção Alternativa — Separação clássica (Cloudflare Pages + Cloudflare Workers):**
    - **Cloudflare Pages** servindo apenas o storefront (frontend).
-   - **Cloudflare Worker** dedicado para a API e o Gatekeeper de downloads (ex.: `api.mityfofuras...`), conectado via subdomínio ou *Service Bindings*.
+   - **Cloudflare Worker** dedicado para a API e o Gatekeeper de downloads (ex.: `api.mittyfofuras...`), conectado via subdomínio ou *Service Bindings*.
    - Útil apenas se houver preferência explícita por ciclos de deploy totalmente independentes entre storefront e API.
 
 #### Serviços complementares da Cloudflare necessários para o e-commerce
@@ -55,7 +55,7 @@ Para sustentar pedidos, cotas e entrega de arquivos sem servidores dedicados, a 
 #### 2.1.1. Base Privada SQL: Onde Fica Hospedada e Como o Lead/Pedido é Cadastrado
 
 **Onde a base privada SQL fica hospedada:**
-- **Serviço escolhido:** **Cloudflare D1 (SQLite serverless gerenciado dentro da conta Cloudflare)**, sem exposição de porta pública na internet. O acesso acontece **exclusivamente via binding privado (`env.DB`)** pelos Cloudflare Workers (com isolamento por ambiente: SQLite local no `wrangler dev`, `mityfofuras-db-staging` em staging e `mityfofuras-db-prod` em produção, além de recuperação *point-in-time* via **D1 Time Travel**).
+- **Serviço escolhido:** **Cloudflare D1 (SQLite serverless gerenciado dentro da conta Cloudflare)**, sem exposição de porta pública na internet. O acesso acontece **exclusivamente via binding privado (`env.DB`)** pelos Cloudflare Workers (com isolamento por ambiente: SQLite local no `wrangler dev`, `mittyfofuras-db-staging` em staging e `mittyfofuras-db-prod` em produção, além de recuperação *point-in-time* via **D1 Time Travel**).
 - **Alternativa avaliada:** **Neon Postgres** (região `aws-sa-east-1` — São Paulo, com RLS/RBAC). Optamos pelo **Cloudflare D1** por ser 100% nativo na mesma conta Cloudflare, eliminar gerenciamento de *connection pool* externo e custar **US\$ 0/mês** no tier gratuito (5 GB e 100 mil escritas/dia), mantendo um schema SQL padrão facilmente portável para Postgres se necessário no futuro.
 
 **Como o Lead / Pedido é cadastrado na base privada SQL:**
