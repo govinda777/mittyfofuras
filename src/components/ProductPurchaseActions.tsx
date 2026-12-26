@@ -5,12 +5,10 @@ import {
   CheckCircle2,
   ExternalLink,
   MessageCircle,
-  Minus,
-  Plus,
   ShoppingBag,
 } from 'lucide-react';
 import type { ProductData } from '@/types/catalog';
-import { buildProductQuestionUrl, formatPriceBrl } from '@/domain/whatsapp-order';
+import { buildProductQuestionUrl } from '@/domain/whatsapp-order';
 import { useCart } from './CartContext';
 
 interface OrderResult {
@@ -29,7 +27,6 @@ export function ProductPurchaseActions({
   whatsappNumber: string;
   baseUrl: string;
 }) {
-  const [quantity, setQuantity] = useState(1);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [orderResult, setOrderResult] = useState<OrderResult | null>(null);
@@ -49,7 +46,7 @@ export function ProductPurchaseActions({
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          items: [{ productSlug: product.slug, quantity }],
+          items: [{ productSlug: product.slug, quantity: 1 }],
         }),
       });
       const data = (await res.json()) as OrderResult & { error?: string };
@@ -67,34 +64,6 @@ export function ProductPurchaseActions({
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center gap-4">
-        <span className="text-sm font-bold text-cacau">Quantidade:</span>
-        <div className="inline-flex items-center rounded-full border border-creme-borda bg-white">
-          <button
-            type="button"
-            aria-label="Diminuir quantidade"
-            onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-            className="flex h-11 w-11 items-center justify-center text-cacau hover:text-framboesa"
-          >
-            <Minus className="h-4 w-4" />
-          </button>
-          <span className="min-w-[32px] text-center text-sm font-bold text-cacau">
-            {quantity}
-          </span>
-          <button
-            type="button"
-            aria-label="Aumentar quantidade"
-            onClick={() => setQuantity((q) => Math.min(50, q + 1))}
-            className="flex h-11 w-11 items-center justify-center text-cacau hover:text-framboesa"
-          >
-            <Plus className="h-4 w-4" />
-          </button>
-        </div>
-        <span className="text-sm font-semibold text-cacau-suave">
-          Total: <strong className="text-cacau">{formatPriceBrl(product.priceCents * quantity)}</strong>
-        </span>
-      </div>
-
       <div className="flex flex-col gap-3 sm:flex-row">
         <button
           type="button"
@@ -110,7 +79,7 @@ export function ProductPurchaseActions({
         <button
           type="button"
           onClick={() => {
-            addItem(product, quantity);
+            addItem(product);
             openCart();
           }}
           data-testid="product-add-to-cart"

@@ -30,10 +30,9 @@ export function formatWhatsAppOrderMessage(input: {
 
   let totalCents = 0;
   const itemLines = input.items.map((item) => {
-    const subtotalCents = item.unitPriceCents * item.quantity;
-    totalCents += subtotalCents;
+    totalCents += item.unitPriceCents;
     const productUrl = `${cleanBase}/produto/${item.slug}`;
-    return `• ${item.quantity}x ${item.title} (${item.slug}) — ${formatPriceBrl(subtotalCents)}\n  ${productUrl}`;
+    return `• ${item.title} (${item.slug}) — ${formatPriceBrl(item.unitPriceCents)}\n  ${productUrl}`;
   });
 
   return [

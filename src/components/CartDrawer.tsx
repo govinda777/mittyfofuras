@@ -6,8 +6,6 @@ import {
   CheckCircle2,
   ExternalLink,
   MessageCircle,
-  Minus,
-  Plus,
   ShoppingBag,
   Trash2,
   X,
@@ -23,7 +21,7 @@ interface OrderResult {
 }
 
 export function CartDrawer() {
-  const { items, totalCents, isOpen, closeCart, updateQuantity, removeItem, clearCart } = useCart();
+  const { items, totalCents, isOpen, closeCart, removeItem, clearCart } = useCart();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [orderResult, setOrderResult] = useState<OrderResult | null>(null);
@@ -115,7 +113,7 @@ export function CartDrawer() {
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <p className="text-sm font-bold text-cacau">{item.titleSnapshot}</p>
-                        <p className="text-xs font-semibold text-cacau-suave">
+                        <p className="mt-1 text-sm font-bold text-framboesa">
                           {formatPriceBrl(item.priceCentsSnapshot)}
                         </p>
                       </div>
@@ -132,43 +130,9 @@ export function CartDrawer() {
                         <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
-
-                    <div className="mt-2 flex items-center justify-between">
-                      <div className="inline-flex items-center rounded-full border border-creme-borda">
-                        <button
-                          type="button"
-                          aria-label={`Diminuir quantidade de ${item.titleSnapshot}`}
-                          onClick={() => {
-                            setOrderResult(null);
-                            updateQuantity(item.productSlug, item.quantity - 1);
-                          }}
-                          className="flex h-8 w-8 items-center justify-center text-cacau"
-                        >
-                          <Minus className="h-3.5 w-3.5" />
-                        </button>
-                        <span
-                          data-testid={`qty-${item.productSlug}`}
-                          className="min-w-[24px] text-center text-xs font-bold text-cacau"
-                        >
-                          {item.quantity}
-                        </span>
-                        <button
-                          type="button"
-                          aria-label={`Aumentar quantidade de ${item.titleSnapshot}`}
-                          data-testid={`inc-qty-${item.productSlug}`}
-                          onClick={() => {
-                            setOrderResult(null);
-                            updateQuantity(item.productSlug, item.quantity + 1);
-                          }}
-                          className="flex h-8 w-8 items-center justify-center text-cacau"
-                        >
-                          <Plus className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
-                      <span className="text-sm font-bold text-cacau">
-                        {formatPriceBrl(item.priceCentsSnapshot * item.quantity)}
-                      </span>
-                    </div>
+                    <p className="mt-1 text-[11px] font-semibold text-cacau-suave">
+                      Arquivo digital · licença única
+                    </p>
                   </div>
                 </li>
               ))}

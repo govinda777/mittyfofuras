@@ -28,6 +28,14 @@ export const productType = defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: 'coverImage',
+      title: 'Imagem Principal do Produto (Capa)',
+      type: 'image',
+      description: 'Foto principal exibida no card da vitrine e no topo da página do produto.',
+      options: { hotspot: true },
+      fields: [defineField({ name: 'alt', title: 'Texto alternativo', type: 'string' })],
+    }),
+    defineField({
       name: 'shortDescription',
       title: 'Resumo curto (card)',
       type: 'string',

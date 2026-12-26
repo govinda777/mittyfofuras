@@ -64,14 +64,14 @@ test.describe('BDD — mittyfofuras V0 (Vitrine, Base Privada SQL e Checkout Wha
       const body = await res.json();
       createdCode = body.orderCode;
 
-      await test.step('Então o servidor calcula o preço oficial (2990 + 2*1990 = 6970), gera código MIT-XXXX e inclui o link de cada produto', async () => {
+      await test.step('Então o servidor calcula o preço oficial único por produto digital (2990 + 1990 = 4980), gera código MIT-XXXX e inclui o link de cada produto', async () => {
         expect(createdCode).toMatch(/^MIT-\d{4}$/);
-        expect(body.amountCents).toBe(6970);
+        expect(body.amountCents).toBe(4980);
         expect(body.whatsappUrl).toMatch(/^https:\/\/wa\.me\/\d+\?text=/);
         expect(body.message).toContain(`#${createdCode}`);
         expect(body.message).toContain('/produto/kit-pascoa-fofo');
         expect(body.message).toContain('/produto/planner-2026-floral');
-        expect(body.message).toContain('69,70');
+        expect(body.message).toContain('49,80');
       });
     });
 
@@ -101,9 +101,7 @@ test.describe('BDD — mittyfofuras V0 (Vitrine, Base Privada SQL e Checkout Wha
       await expect(page.getByTestId('cart-drawer')).toBeVisible();
     });
 
-    await test.step('E aumenta a quantidade do Planner para 2 e finaliza pelo WhatsApp', async () => {
-      await page.getByTestId('inc-qty-planner-2026-floral').click();
-      await expect(page.getByTestId('qty-planner-2026-floral')).toHaveText('2');
+    await test.step('E finaliza pelo WhatsApp recebendo links de todos os produtos (sem multiplicação de quantidade)', async () => {
       await page.getByTestId('cart-checkout-whatsapp').click();
 
       const confirmLink = page.getByTestId('cart-whatsapp-confirm-link');
@@ -113,7 +111,7 @@ test.describe('BDD — mittyfofuras V0 (Vitrine, Base Privada SQL e Checkout Wha
       const decoded = decodeURIComponent(href!.split('?text=')[1] || '');
       expect(decoded).toContain('/produto/kit-pascoa-fofo');
       expect(decoded).toContain('/produto/planner-2026-floral');
-      expect(decoded).toContain('69,70');
+      expect(decoded).toContain('49,80');
     });
 
     await test.step('Quando remove todos os itens, o botão de finalizar fica desabilitado', async () => {

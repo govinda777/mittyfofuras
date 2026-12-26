@@ -161,20 +161,41 @@ export async function fetchProducts(): Promise<ProductData[]> {
       description,
       priceCents,
       formats,
+      "coverImage": select(defined(coverImage.asset) => { "url": coverImage.asset->url, "alt": coalesce(coverImage.alt, title) }, null),
       "previewImages": previewImages[]{ "url": asset->url, "alt": coalesce(alt, ^.title) },
       featured,
       active
     }`;
-    const rows = await sanityFetch<ProductData[]>(query);
+    const rows = await sanityFetch<
+      (ProductData & { coverImage?: { url: string; alt: string } | null })[]
+    >(query);
     if (!rows || rows.length === 0) return DEFAULT_PRODUCTS.filter((p) => p.active);
-    return rows.map((p) => ({
-      ...p,
-      formats: Array.isArray(p.formats) ? p.formats : [],
-      previewImages:
-        Array.isArray(p.previewImages) && p.previewImages.length > 0
-          ? p.previewImages.filter((img) => Boolean(img.url))
-          : [{ url: '/images/produtos/kit-pascoa-fofo.svg', alt: p.title }],
-    }));
+    return rows.map((p) => {
+      const gallery = Array.isArray(p.previewImages)
+        ? p.previewImages.filter((img) => Boolean(img?.url))
+        : [];
+      const combined = [
+        ...(p.coverImage?.url ? [p.coverImage] : []),
+        ...gallery.filter((img) => img.url !== p.coverImage?.url),
+      ];
+      return {
+        id: p.id,
+        title: p.title,
+        slug: p.slug,
+        categoryId: p.categoryId,
+        categorySlug: p.categorySlug,
+        shortDescription: p.shortDescription,
+        description: p.description,
+        priceCents: p.priceCents,
+        formats: Array.isArray(p.formats) ? p.formats : [],
+        previewImages:
+          combined.length > 0
+            ? combined
+            : [{ url: '/images/produtos/kit-pascoa-fofo.svg', alt: p.title }],
+        featured: p.featured,
+        active: p.active,
+      };
+    });
   } catch {
     return DEFAULT_PRODUCTS.filter((p) => p.active);
   }

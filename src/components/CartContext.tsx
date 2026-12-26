@@ -76,21 +76,10 @@ export function CartProvider({
   const openCart = useCallback(() => setIsOpen(true), []);
   const closeCart = useCallback(() => setIsOpen(false), []);
 
-  const addItem = useCallback((product: ProductData, quantity = 1) => {
-    const safeQty = Math.max(1, Math.min(50, Math.floor(quantity)));
+  const addItem = useCallback((product: ProductData) => {
     setItems((prev) => {
-      const existing = prev.find((i) => i.productSlug === product.slug);
-      if (existing) {
-        return prev.map((i) =>
-          i.productSlug === product.slug
-            ? {
-                ...i,
-                titleSnapshot: product.title,
-                priceCentsSnapshot: product.priceCents,
-                quantity: Math.min(50, i.quantity + safeQty),
-              }
-            : i
-        );
+      if (prev.some((i) => i.productSlug === product.slug)) {
+        return prev;
       }
       return [
         ...prev,
@@ -99,7 +88,7 @@ export function CartProvider({
           productSlug: product.slug,
           titleSnapshot: product.title,
           priceCentsSnapshot: product.priceCents,
-          quantity: safeQty,
+          quantity: 1,
           previewUrl: product.previewImages[0]?.url || '/images/produtos/kit-pascoa-fofo.svg',
         },
       ];
@@ -123,9 +112,9 @@ export function CartProvider({
 
   const clearCart = useCallback(() => setItems([]), []);
 
-  const totalItems = useMemo(() => items.reduce((acc, i) => acc + i.quantity, 0), [items]);
+  const totalItems = items.length;
   const totalCents = useMemo(
-    () => items.reduce((acc, i) => acc + i.priceCentsSnapshot * i.quantity, 0),
+    () => items.reduce((acc, i) => acc + i.priceCentsSnapshot, 0),
     [items]
   );
 

@@ -27,35 +27,31 @@ export async function POST(request: Request) {
     const [catalog, settings] = await Promise.all([fetchProducts(), fetchSiteSettings()]);
     const catalogBySlug = new Map(catalog.map((p) => [p.slug, p]));
 
-    // Consolida itens repetidos e sempre resolve preço oficial no servidor (Sanity/catálogo)
-    const qtyBySlug = new Map<string, number>();
+    // Produtos digitais são únicos por pedido (quantidade sempre = 1) e preço vem sempre do servidor
+    const uniqueSlugs = new Set<string>();
     for (const item of rawItems) {
       const slug = typeof item.productSlug === 'string' ? item.productSlug.trim() : '';
-      const qty =
-        typeof item.quantity === 'number' && Number.isInteger(item.quantity) && item.quantity > 0
-          ? Math.min(item.quantity, 50)
-          : 1;
       if (!slug || !catalogBySlug.has(slug)) {
         return NextResponse.json(
           { error: `Produto inválido ou indisponível: ${slug || '(vazio)'}` },
           { status: 400 }
         );
       }
-      qtyBySlug.set(slug, (qtyBySlug.get(slug) ?? 0) + qty);
+      uniqueSlugs.add(slug);
     }
 
     const snapshots: WhatsAppOrderItemSnapshot[] = [];
     let amountCents = 0;
 
-    for (const [slug, quantity] of qtyBySlug.entries()) {
+    for (const slug of uniqueSlugs) {
       const product = catalogBySlug.get(slug)!;
-      amountCents += product.priceCents * quantity;
+      amountCents += product.priceCents;
       snapshots.push({
         sanityProductId: product.id,
         productSlug: product.slug,
         productTitleSnapshot: product.title,
         unitAmountCents: product.priceCents,
-        quantity,
+        quantity: 1,
       });
     }
 
