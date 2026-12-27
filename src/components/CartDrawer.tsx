@@ -170,16 +170,6 @@ export function CartDrawer() {
               <pre className="whitespace-pre-wrap rounded-xl bg-white p-3 font-sans text-xs leading-relaxed text-cacau">
                 {orderResult.message}
               </pre>
-              <a
-                href={orderResult.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-testid="cart-whatsapp-confirm-link"
-                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-menta px-4 py-2.5 text-sm font-bold text-white transition hover:bg-menta-hover"
-              >
-                <span>Abrir conversa no WhatsApp da Mit</span>
-                <ExternalLink className="h-4 w-4" />
-              </a>
             </div>
           )}
         </div>
@@ -192,16 +182,29 @@ export function CartDrawer() {
             </span>
           </div>
 
-          <button
-            type="button"
-            disabled={items.length === 0 || submitting}
-            onClick={handleCheckout}
-            data-testid="cart-checkout-whatsapp"
-            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-menta px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-menta-hover disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            <MessageCircle className="h-4 w-4" />
-            <span>{submitting ? 'Gerando pedido...' : 'Finalizar pedido pelo WhatsApp'}</span>
-          </button>
+          {orderResult ? (
+            <a
+              href={orderResult.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="cart-whatsapp-confirm-link"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-menta px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-menta-hover"
+            >
+              <span>Abrir conversa no WhatsApp da Mit</span>
+              <ExternalLink className="h-4 w-4" />
+            </a>
+          ) : (
+            <button
+              type="button"
+              disabled={items.length === 0 || submitting}
+              onClick={handleCheckout}
+              data-testid="cart-checkout-whatsapp"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-menta px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-menta-hover disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <MessageCircle className="h-4 w-4" />
+              <span>{submitting ? 'Gerando pedido...' : 'Finalizar pedido pelo WhatsApp'}</span>
+            </button>
+          )}
 
           <p className="mt-3 text-center text-[11px] leading-relaxed text-cacau-suave">
             Produto 100% digital. Ao prosseguir, você declara ciência dos{' '}
