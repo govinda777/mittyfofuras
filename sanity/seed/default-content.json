@@ -229,8 +229,8 @@
       "updatedLabel": "23/12/2026",
       "sections": [
         {
-          "heading": "1. Minimização de Dados no V0",
-          "content": "Na versão atual da vitrine mittyfofuras, não exigimos cadastro nem login para navegar. O carrinho de compras fica salvo apenas no navegador (localStorage) do seu dispositivo. Ao clicar em \"Pedir pelo WhatsApp\", registramos apenas o resumo técnico do pedido (código, itens e valor) para agilizar seu atendimento."
+          "heading": "1. Minimização de Dados e Navegação sem Cadastro",
+          "content": "Na vitrine da Mittyfofuras Papelaria Digital, não exigimos cadastro nem login para navegar. O carrinho de compras fica salvo apenas no navegador (localStorage) do seu dispositivo. Ao clicar em \"Pedir pelo WhatsApp\", registramos apenas o resumo técnico do pedido (código, itens e valor) para agilizar seu atendimento."
         },
         {
           "heading": "2. Atendimento via WhatsApp e Envio de Arquivos",

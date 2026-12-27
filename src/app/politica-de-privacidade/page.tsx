@@ -4,8 +4,9 @@ import { ArrowLeft, ShieldCheck } from 'lucide-react';
 import { fetchLegalPage } from '@/lib/sanity';
 
 export const metadata: Metadata = {
-  title: 'Política de Privacidade (LGPD) | mittyfofuras',
-  description: 'Como a mittyfofuras trata dados no V0 conforme a LGPD (Lei nº 13.709/2018).',
+  title: 'Política de Privacidade (LGPD) | Mittyfofuras Papelaria Digital',
+  description:
+    'Como a Mittyfofuras Papelaria Digital trata seus dados pessoais conforme a LGPD (Lei nº 13.709/2018).',
 };
 
 export default async function PrivacyPolicyPage() {
