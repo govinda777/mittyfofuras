@@ -35,6 +35,10 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsData = {
   instagramUrl: seedData.siteSettings.instagramUrl,
   supportEmail: process.env.NEXT_PUBLIC_DPO_EMAIL || seedData.siteSettings.supportEmail,
   companyFooter: seedData.siteSettings.companyFooter,
+  legalName: seedData.siteSettings.legalName,
+  cnpj: seedData.siteSettings.cnpj,
+  physicalAddress: seedData.siteSettings.physicalAddress,
+  serviceHours: seedData.siteSettings.serviceHours,
 };
 
 export const DEFAULT_HOME_PAGE: HomePageData = {
@@ -83,6 +87,12 @@ export const DEFAULT_LEGAL_PAGES: Record<string, LegalPageData> = {
     updatedLabel: seedData.legalPages['politica-de-privacidade'].updatedLabel,
     sections: seedData.legalPages['politica-de-privacidade'].sections,
   },
+  'politica-de-reembolso': {
+    slug: seedData.legalPages['politica-de-reembolso'].slug,
+    title: seedData.legalPages['politica-de-reembolso'].title,
+    updatedLabel: seedData.legalPages['politica-de-reembolso'].updatedLabel,
+    sections: seedData.legalPages['politica-de-reembolso'].sections,
+  },
 };
 
 export async function fetchSiteSettings(): Promise<SiteSettingsData> {
@@ -90,7 +100,8 @@ export async function fetchSiteSettings(): Promise<SiteSettingsData> {
   try {
     const query = `*[_type == "siteSettings" && _id == "siteSettings"][0]{
       storeName, whatsappNumber, seoTitle, seoDescription,
-      canonicalUrl, instagramUrl, supportEmail, companyFooter
+      canonicalUrl, instagramUrl, supportEmail, companyFooter,
+      legalName, cnpj, physicalAddress, serviceHours
     }`;
     const doc = await sanityFetch<Partial<SiteSettingsData>>(query);
     if (!doc) return DEFAULT_SITE_SETTINGS;

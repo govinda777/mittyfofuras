@@ -7,6 +7,10 @@ export interface SiteSettingsData {
   instagramUrl?: string;
   supportEmail: string;
   companyFooter: string;
+  legalName?: string;
+  cnpj?: string;
+  physicalAddress?: string;
+  serviceHours?: string;
 }
 
 export interface HomePageData {

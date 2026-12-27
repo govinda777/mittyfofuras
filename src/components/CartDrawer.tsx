@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import {
   CheckCircle2,
   ExternalLink,
@@ -201,6 +202,30 @@ export function CartDrawer() {
             <MessageCircle className="h-4 w-4" />
             <span>{submitting ? 'Gerando pedido...' : 'Finalizar pedido pelo WhatsApp'}</span>
           </button>
+
+          <p className="mt-3 text-center text-[11px] leading-relaxed text-cacau-suave">
+            Produto 100% digital. Ao prosseguir, você declara ciência dos{' '}
+            <Link href="/termos-de-uso" onClick={closeCart} className="underline hover:text-framboesa">
+              Termos de Uso
+            </Link>
+            , da{' '}
+            <Link
+              href="/politica-de-reembolso"
+              onClick={closeCart}
+              className="underline hover:text-framboesa"
+            >
+              Política de Reembolso
+            </Link>{' '}
+            e da{' '}
+            <Link
+              href="/politica-de-privacidade"
+              onClick={closeCart}
+              className="underline hover:text-framboesa"
+            >
+              Política de Privacidade
+            </Link>
+            .
+          </p>
         </div>
       </div>
     </div>

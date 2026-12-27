@@ -9,7 +9,11 @@
     "canonicalUrl": "https://mittyfofuras.com.br",
     "instagramUrl": "https://instagram.com/mittyfofuras",
     "supportEmail": "contato@mittyfofuras.com.br",
-    "companyFooter": "mittyfofuras · Produtos Digitais Criativos · Atendimento humano via WhatsApp"
+    "companyFooter": "Mittyfofuras Papelaria Digital · Produtos Digitais Criativos · Atendimento humano via WhatsApp",
+    "legalName": "Mittyfofuras Papelaria Digital",
+    "cnpj": "",
+    "physicalAddress": "",
+    "serviceHours": "Segunda a sexta, das 9h às 18h (exceto feriados)"
   },
   "homePage": {
     "_id": "homePage",
@@ -177,6 +181,43 @@
         {
           "heading": "3. Licença de Uso e Proibição de Redistribuição",
           "content": "Os arquivos digitais adquiridos são licenciados para uso pessoal ou confecção de peças físicas artesanais pelo comprador. É proibida a revenda, doação, rateio ou compartilhamento público dos arquivos digitais originais."
+        },
+        {
+          "heading": "4. Trocas, Cancelamentos, Arrependimento e Reembolsos",
+          "content": "As regras completas sobre direito de arrependimento (7 dias corridos — CDC, art. 49), garantia legal contra arquivos corrompidos ou defeituosos (CDC, art. 18), prazos de estorno (Pix e cartão) e clubes de assinatura estão detalhadas em nossa Política de Reembolso (/politica-de-reembolso), parte integrante destes Termos."
+        }
+      ]
+    },
+    "politica-de-reembolso": {
+      "_id": "legal-politica-de-reembolso",
+      "_type": "legalPage",
+      "slug": "politica-de-reembolso",
+      "title": "Política de Trocas, Devoluções, Cancelamentos e Reembolsos",
+      "updatedLabel": "27/12/2026",
+      "sections": [
+        {
+          "heading": "1. Natureza dos Produtos Digitais e Requisitos Técnicos",
+          "content": "Os arquivos comercializados pela Mittyfofuras Papelaria Digital (formatos como .studio3, .svg, .dxf, .pdf, .png e .zip, conforme indicado na página de cada produto) são bens digitais entregues eletronicamente. Salvo quando expressamente indicado como produto físico ou híbrido, nenhum item é enviado pelos Correios. Antes de concluir a compra, verifique na página do produto os formatos incluídos e os softwares/equipamentos compatíveis (ex.: Silhouette Studio, softwares de plotter de recorte, leitores de PDF/ZIP). Caso tenha qualquer dúvida técnica prévia, nossa equipe está disponível no WhatsApp antes do pagamento."
+        },
+        {
+          "heading": "2. Direito de Arrependimento (Prazo de 7 Dias Corridos — CDC, Art. 49)",
+          "content": "Em conformidade com o art. 49 do Código de Defesa do Consumidor e o Decreto nº 7.962/2013, você pode exercer o direito de arrependimento no prazo de 7 (sete) dias corridos, contados da confirmação da contratação/disponibilização do acesso (para produtos digitais e assinaturas) ou do recebimento do item (para eventuais produtos físicos). Basta enviar sua solicitação pelo mesmo canal utilizado na compra (WhatsApp oficial ou e-mail contato@mittyfofuras.com.br), informando o número do pedido. Você receberá confirmação imediata do recebimento da solicitação e resposta conclusiva em até 5 (cinco) dias corridos (prazo médio de até 2 dias úteis). Confirmado o arrependimento dentro do prazo legal, a compra será cancelada com restituição integral dos valores pagos (incluindo frete, quando aplicável) e o acesso aos arquivos digitais será revogado, comprometendo-se o comprador a excluir eventuais cópias locais."
+        },
+        {
+          "heading": "3. Garantia Legal contra Defeitos e Arquivos Corrompidos (CDC, Art. 18)",
+          "content": "Independentemente do prazo de arrependimento, todos os produtos digitais contam com garantia legal contra vícios técnicos (ex.: arquivo corrompido, link quebrado, formato divergente do anunciado ou falha de leitura/corte comprovada no arquivo original). Acione nosso suporte informando o número do pedido e uma breve descrição ou print do erro para correção ou reenvio gratuito do arquivo íntegro. Não sendo possível sanar o defeito no prazo legal, você poderá optar pela substituição por produto equivalente, abatimento proporcional ou reembolso integral."
+        },
+        {
+          "heading": "4. Prazos e Meios de Reembolso (Pix e Cartão de Crédito)",
+          "content": "No Pix, o estorno integral é efetuado preferencialmente para a mesma conta/chave de origem em até 2 (dois) dias úteis após a confirmação do cancelamento. No Cartão de Crédito, comunicamos imediatamente o cancelamento à administradora/gateway de pagamento (em até 24h úteis) e enviamos o comprovante ao consumidor; o lançamento do crédito em fatura segue o ciclo de fechamento da operadora do cartão (geralmente em 1 a 2 faturas subsequentes)."
+        },
+        {
+          "heading": "5. Clubes de Assinatura e Cobrança Recorrente (Quando Aplicável)",
+          "content": "O valor, a periodicidade (mensal, trimestral ou anual), a regra de renovação automática e o calendário de liberação de kits são informados de forma clara antes da contratação. Você pode cancelar a renovação automática a qualquer momento, sem multa e sem burocracia, diretamente na área do assinante (quando disponível) ou pelos nossos canais de atendimento, antes da data da próxima cobrança. No cancelamento fora do prazo de arrependimento de 7 dias da contratação inicial, não haverá novas cobranças e seu acesso permanecerá ativo até o término do período já pago."
+        },
+        {
+          "heading": "6. Licença de Uso, Propriedade Intelectual e Antifraude",
+          "content": "A compra concede licença pessoal, não exclusiva e intransferível para uso pessoal ou produção de peças físicas artesanais pelo comprador, vedada a revenda, doação, rateio ou compartilhamento dos arquivos digitais originais. Para proteção contra pirataria e segurança das transações, os arquivos poderão conter identificação técnica discreta do pedido/comprador (watermarking), sempre em conformidade com nossa Política de Privacidade (LGPD). O exercício legítimo do direito de arrependimento ou da garantia legal jamais será bloqueado por regras de propriedade intelectual."
         }
       ]
     },

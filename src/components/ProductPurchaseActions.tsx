@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import {
   CheckCircle2,
   ExternalLink,
@@ -100,6 +101,22 @@ export function ProductPurchaseActions({
         <MessageCircle className="h-4 w-4 text-menta" />
         <span>Tirar dúvida sobre este kit no WhatsApp</span>
       </a>
+
+      <p className="text-xs leading-relaxed text-cacau-suave">
+        Ao enviar o pedido, você declara ciência dos{' '}
+        <Link href="/termos-de-uso" className="underline hover:text-framboesa">
+          Termos de Uso
+        </Link>
+        , da{' '}
+        <Link href="/politica-de-reembolso" className="underline hover:text-framboesa">
+          Política de Reembolso (7 dias — CDC)
+        </Link>{' '}
+        e da{' '}
+        <Link href="/politica-de-privacidade" className="underline hover:text-framboesa">
+          Política de Privacidade
+        </Link>
+        .
+      </p>
 
       {error && (
         <p className="rounded-2xl border border-framboesa/30 bg-framboesa-claro px-4 py-3 text-sm font-semibold text-framboesa">

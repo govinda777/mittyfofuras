@@ -54,5 +54,29 @@ export const siteSettingsType = defineType({
       title: 'Texto do Rodapé',
       type: 'string',
     }),
+    defineField({
+      name: 'legalName',
+      title: 'Nome Fantasia / Razão Social (MEI)',
+      type: 'string',
+      description: 'Ex.: Mittyfofuras Papelaria Digital',
+    }),
+    defineField({
+      name: 'cnpj',
+      title: 'CNPJ',
+      type: 'string',
+      description: 'Deixe vazio enquanto o CNPJ estiver em emissão para exibir o indicador de carregamento.',
+    }),
+    defineField({
+      name: 'physicalAddress',
+      title: 'Endereço Físico Completo',
+      type: 'string',
+      description: 'Deixe vazio enquanto o endereço estiver em atualização para exibir o indicador de carregamento.',
+    }),
+    defineField({
+      name: 'serviceHours',
+      title: 'Horário de Atendimento',
+      type: 'string',
+      description: 'Ex.: Segunda a sexta, das 9h às 18h (exceto feriados)',
+    }),
   ],
 });

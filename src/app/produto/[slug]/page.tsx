@@ -111,7 +111,10 @@ export default async function ProductDetailPage({
             <ul className="space-y-2 rounded-2xl border border-creme-borda bg-white p-4 text-sm text-cacau-suave">
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-menta" />
-                <span>Produto 100% digital pronto para imprimir</span>
+                <span>
+                  Produto 100% digital ({product.formats.join(', ')}) — verifique a compatibilidade
+                  com seu software de corte/impressão
+                </span>
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-menta" />
@@ -119,7 +122,16 @@ export default async function ProductDetailPage({
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-menta" />
-                <span>Envio do acesso aos arquivos logo após confirmação do pagamento</span>
+                <span>
+                  Direito de arrependimento em 7 dias e garantia legal (
+                  <Link
+                    href="/politica-de-reembolso"
+                    className="font-semibold text-cacau underline decoration-creme-borda underline-offset-2 hover:text-framboesa"
+                  >
+                    ver Política de Reembolso
+                  </Link>
+                  )
+                </span>
               </li>
             </ul>
 
